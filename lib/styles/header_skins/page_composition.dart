@@ -91,6 +91,31 @@ List<Color> headerSkinPageColors(HeaderSkin skin, Color primary, bool dark) {
   if (skin.id == 'aurora' && dark) {
     return _auroraNightColors(primary);
   }
+  if (skin.id == 'emerald_aurora') {
+    return dark
+        ? const [Color(0xff062119), Color(0xff0d2618), Color(0xff04100c)]
+        : const [Color(0xffe7fff5), Color(0xfff1fce9), Color(0xfffff8df)];
+  }
+  if (skin.id == 'jade_horizon') {
+    return dark
+        ? const [Color(0xff08241c), Color(0xff142818), Color(0xff041411)]
+        : const [Color(0xffe3fff7), Color(0xffeefceb), Color(0xfffff6dc)];
+  }
+  if (skin.id == 'cyber_grid') {
+    return dark
+        ? const [Color(0xff050814), Color(0xff0b1028), Color(0xff140826)]
+        : const [Color(0xffe8f7ff), Color(0xfff2eeff), Color(0xffffeef7)];
+  }
+  if (skin.id == 'quantum_pulse') {
+    return dark
+        ? const [Color(0xff020c0a), Color(0xff041a16), Color(0xff072522)]
+        : const [Color(0xffe6fff4), Color(0xffeafffa), Color(0xffe0f7f4)];
+  }
+  if (skin.id == 'solar_flare') {
+    return dark
+        ? const [Color(0xff0b061a), Color(0xff1a0a2e), Color(0xff280b2c)]
+        : const [Color(0xfff3eeff), Color(0xfffdeeff), Color(0xfffff1e8)];
+  }
   if (skin.id == 'anniversary') {
     return dark
         ? const [Color(0xff382c1b), Color(0xff27231c), Color(0xff1b1d1d)]
