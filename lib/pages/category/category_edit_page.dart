@@ -148,6 +148,8 @@ class _CategoryEditPageState extends ConsumerState<CategoryEditPage>
                           style: const TextStyle(
                               fontSize: 15, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 12),
+                      _customEmojiSection(context),
+                      const Divider(height: 24),
                       BeeCategoryIconEditor(
                           source: _iconSource,
                           value: _icon,
@@ -200,11 +202,14 @@ class _CategoryEditPageState extends ConsumerState<CategoryEditPage>
                               ? l.categoryCustomIconTapToSelect
                               : l.categoryCustomIconTapToChange,
                           preview: _customPreview(),
-                          onSourceChanged: (v) =>
-                              setState(() => _iconSource = v),
+                          onSourceChanged: (v) => setState(() {
+                                _iconSource = v;
+                                _useEmoji = false;
+                              }),
                           onChanged: (v) => setState(() {
                                 _icon = v;
                                 _iconSource = BeeCategoryIconSource.preset;
+                                _useEmoji = false;
                               }),
                           onChooseImage: _pickIcon)
                     ])),
@@ -233,6 +238,96 @@ class _CategoryEditPageState extends ConsumerState<CategoryEditPage>
                           ? null
                           : _saveCategory))))
     ]));
+  }
+
+  Widget _customEmojiSection(BuildContext context) {
+    const quickEmojis = [
+      '🍔', '☕', '🍕', '🛒', '🚗', '🚌', '🏠', '💡',
+      '📱', '💻', '🎬', '🎮', '💊', '🏋️', '✈️', '🎁',
+      '🐾', '📚', '💰', '💵', '🏦', '📈', '💳', '⭐',
+    ];
+    final primary = Theme.of(context).colorScheme.primary;
+    final activeEmoji = _emojiController.text.trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _emojiController,
+                enabled: !_busy,
+                decoration: InputDecoration(
+                  labelText: 'Custom Emoji',
+                  hintText: 'Type or paste any emoji (e.g. 🍕)',
+                  prefixIcon: activeEmoji.isNotEmpty
+                      ? Center(
+                          widthFactor: 1,
+                          child: Text(
+                            activeEmoji,
+                            style: const TextStyle(fontSize: 22),
+                          ),
+                        )
+                      : const Icon(Icons.emoji_emotions_outlined),
+                  suffixIcon: _useEmoji
+                      ? IconButton(
+                          tooltip: 'Clear emoji',
+                          onPressed: () => setState(() {
+                            _emojiController.clear();
+                            _useEmoji = false;
+                          }),
+                          icon: const Icon(Icons.close, size: 18),
+                        )
+                      : null,
+                  isDense: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onChanged: (value) => setState(() {
+                  _useEmoji = value.trim().isNotEmpty;
+                }),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final emoji in quickEmojis)
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: _busy
+                    ? null
+                    : () => setState(() {
+                          _emojiController.text = emoji;
+                          _useEmoji = true;
+                        }),
+                child: Container(
+                  width: 36,
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: _useEmoji && activeEmoji == emoji
+                        ? primary.withValues(alpha: 0.18)
+                        : Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest
+                            .withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(10),
+                    border: _useEmoji && activeEmoji == emoji
+                        ? Border.all(color: primary, width: 1.5)
+                        : null,
+                  ),
+                  child: Text(emoji, style: const TextStyle(fontSize: 18)),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 
   Widget? _customPreview() {

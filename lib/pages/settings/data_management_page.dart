@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/data/local_backup_service.dart';
 import '../shared/scaffold/widgets/page_scaffold.dart';
 import 'attachments/bindings/attachment_transfer_actions.dart';
 import '../data/import_page.dart';
@@ -24,8 +25,70 @@ class DataManagementPage extends ConsumerStatefulWidget {
 
 class _DataManagementPageState extends ConsumerState<DataManagementPage>
     with AttachmentTransferActions<DataManagementPage> {
+  bool _backingUp = false;
+  bool _restoring = false;
+
   void open(Widget page) =>
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
+
+  Future<void> _backupLocally() async {
+    if (_backingUp || _restoring) return;
+    setState(() => _backingUp = true);
+    try {
+      final db = ref.read(databaseProvider);
+      await LocalBackupService.backupAndShare(db);
+      if (mounted) {
+        showBeeToast(context, 'Local backup created.', tone: BeeTone.success);
+      }
+    } catch (e) {
+      if (mounted) {
+        showBeeToast(context, 'Backup failed: $e', tone: BeeTone.error);
+      }
+    } finally {
+      if (mounted) setState(() => _backingUp = false);
+    }
+  }
+
+  Future<void> _restoreLocally() async {
+    if (_backingUp || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      final file = await LocalBackupService.pickAndValidateBackup();
+      if (file == null || !mounted) return;
+      final confirmed = await showBeeConfirm(
+        context,
+        title: 'Restore Local Backup?',
+        message:
+            'This will replace all current local data with the selected backup file. Please restart the app after restoring.',
+        confirmLabel: 'Restore',
+        cancelLabel: AppLocalizations.of(context).commonCancel,
+        danger: true,
+      );
+      if (!confirmed || !mounted) return;
+      final db = ref.read(databaseProvider);
+      await LocalBackupService.restoreFromFile(db, file);
+      if (!mounted) return;
+      await showBeeDialog<void>(
+        context,
+        title: 'Restore Complete',
+        child: const Text(
+          'Your local database has been restored. Please close and reopen the app to load all restored data.',
+        ),
+        actions: [
+          BeeButton(
+            label: AppLocalizations.of(context).commonOk,
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      );
+    } catch (e) {
+      if (mounted) {
+        showBeeToast(context, 'Restore failed: $e', tone: BeeTone.error);
+      }
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context),
@@ -79,6 +142,20 @@ class _DataManagementPageState extends ConsumerState<DataManagementPage>
                     fontSize: 12,
                     height: 1.6,
                     color: Theme.of(context).hintColor)),
+            section('Local Backup & Restore', [
+              BeeMenuRow(
+                title: _backingUp ? 'Creating Backup...' : 'Backup Database Locally',
+                subtitle: 'Save a full copy of your local SQLite database',
+                leading: const BeeLineIcon('Database', size: 20),
+                onTap: _backingUp || _restoring ? null : _backupLocally,
+              ),
+              BeeMenuRow(
+                title: _restoring ? 'Restoring...' : 'Restore from Local Backup',
+                subtitle: 'Pick a .sqlite backup file to replace local data',
+                leading: const BeeLineIcon('RotateCcw', size: 20),
+                onTap: _backingUp || _restoring ? null : _restoreLocally,
+              ),
+            ]),
             section(l.v4DataBills, [
               const FullDataExportEntry(),
               BeeFileTransferStatus(

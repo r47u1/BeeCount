@@ -56,6 +56,30 @@ class CategoryIconWidget extends ConsumerWidget {
     final primaryColor = ref.watch(displaySkinPrimaryColorProvider);
     final iconColor = color ?? primaryColor;
 
+    // 检查是否为自定义 Emoji 图标
+    if (category != null &&
+        category!.iconType == 'emoji' &&
+        category!.icon != null &&
+        category!.icon!.trim().isNotEmpty) {
+      final emojiText = Text(
+        category!.icon!.trim(),
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: size * 0.92, height: 1.0),
+      );
+      if (showBackground) {
+        return Container(
+          width: size * 1.5,
+          height: size * 1.5,
+          decoration: BoxDecoration(
+            color: backgroundColor ?? iconColor.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(size * 0.375),
+          ),
+          child: Center(child: emojiText),
+        );
+      }
+      return emojiText;
+    }
+
     // 检查是否有自定义图标
     if (category != null &&
         category!.iconType == 'custom' &&

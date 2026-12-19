@@ -11,6 +11,8 @@ mixin _CategoryEditActions on ConsumerState<CategoryEditPage> {
   String _icon = 'category';
   String? _customPath;
   bool _newImage = false;
+  bool _useEmoji = false;
+  late final TextEditingController _emojiController;
   Future<String?>? _resolvedIcon;
   BeeCategoryIconSource _iconSource = BeeCategoryIconSource.preset;
   db.Category? _parent;
@@ -20,6 +22,11 @@ mixin _CategoryEditActions on ConsumerState<CategoryEditPage> {
     super.initState();
     final category = widget.category;
     _nameController = TextEditingController(text: category?.name ?? '');
+    _useEmoji = category?.iconType == 'emoji' &&
+        (category?.icon?.trim().isNotEmpty ?? false);
+    _emojiController = TextEditingController(
+      text: _useEmoji ? (category?.icon?.trim() ?? '') : '',
+    );
     _icon = categoryLineIconNames.containsKey(category?.icon)
         ? category!.icon!
         : 'category';
@@ -50,6 +57,7 @@ mixin _CategoryEditActions on ConsumerState<CategoryEditPage> {
   void dispose() {
     _debounce?.cancel();
     _nameController.dispose();
+    _emojiController.dispose();
     super.dispose();
   }
 
@@ -211,16 +219,21 @@ mixin _CategoryEditActions on ConsumerState<CategoryEditPage> {
       }
       if (!mounted) return;
       await database.transaction(() async {
+        final trimmedEmoji = _emojiController.text.trim();
+        final saveAsEmoji = _useEmoji && trimmedEmoji.isNotEmpty;
+        final iconToSave = saveAsEmoji ? trimmedEmoji : _icon;
         final id = widget.category?.id ??
             (_isSubCategory
                 ? await repo.createSubCategory(
                     parentId: _parent!.id,
                     name: name,
                     kind: widget.kind,
-                    icon: _icon)
+                    icon: iconToSave)
                 : await repo.createCategory(
-                    name: name, kind: widget.kind, icon: _icon));
-        if (_iconSource == BeeCategoryIconSource.custom && _newImage) {
+                    name: name, kind: widget.kind, icon: iconToSave));
+        if (!saveAsEmoji &&
+            _iconSource == BeeCategoryIconSource.custom &&
+            _newImage) {
           // Promotion may remove the temporary crop; retain its saved path for a
           // retry if a later database operation rolls back. Never remove old or
           // shared cached icons here; storage GC handles unreferenced files.
@@ -231,17 +244,20 @@ mixin _CategoryEditActions on ConsumerState<CategoryEditPage> {
         if (isEditing) {
           await repo.updateCategory(id,
               name: name,
-              icon: _icon,
+              icon: iconToSave,
               parentId: _isSubCategory ? _parent?.id : null);
         }
         await repo.updateCategoryIcon(id,
-            iconType: _iconSource == BeeCategoryIconSource.custom
-                ? 'custom'
-                : 'material',
-            icon: _icon,
-            customIconPath: _iconSource == BeeCategoryIconSource.custom
-                ? _customPath
-                : null);
+            iconType: saveAsEmoji
+                ? 'emoji'
+                : _iconSource == BeeCategoryIconSource.custom
+                    ? 'custom'
+                    : 'material',
+            icon: iconToSave,
+            customIconPath:
+                !saveAsEmoji && _iconSource == BeeCategoryIconSource.custom
+                    ? _customPath
+                    : null);
       });
       if (!mounted) return;
       _refresh();

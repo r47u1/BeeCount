@@ -15,6 +15,17 @@ class RecordingCategoryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (category.iconType == 'emoji' &&
+        category.icon != null &&
+        category.icon!.trim().isNotEmpty) {
+      return ExcludeSemantics(
+        child: Text(
+          category.icon!.trim(),
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: size * 0.92, height: 1.0),
+        ),
+      );
+    }
     final line = categoryLineIconNames[category.icon];
     if (category.iconType == 'custom') {
       return LayoutBuilder(builder: (context, constraints) {
