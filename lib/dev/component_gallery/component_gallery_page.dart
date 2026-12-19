@@ -3,7 +3,6 @@ import 'bindings/maintenance_preview.dart';
 import 'bindings/share_card_preview.dart';
 import 'bindings/transaction_detail_preview.dart';
 import 'bindings/cloud_backup_preview.dart';
-import 'bindings/auto_billing_preview.dart';
 import 'bindings/detail_currency_preview.dart';
 import 'bindings/cloud_shared_preview.dart';
 import 'bindings/import_context_preview.dart';
@@ -132,9 +131,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                                     cloudBackupData: widget.enableLiveData
                                         ? const LiveCloudBackupPreview()
                                         : null,
-                                    autoBillingData: widget.enableLiveData
-                                        ? const LiveAutoBillingPreview()
-                                        : null,
+                                    autoBillingData: null,
                                     detailCurrencyData: widget.enableLiveData
                                         ? const LiveDetailCurrencyPreview()
                                         : null,

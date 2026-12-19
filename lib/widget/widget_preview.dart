@@ -55,7 +55,8 @@ Widget buildWidgetPreview({
       currency: currency,
       initialBalance: 0,
       sortOrder: 1,
-      hidden: false);
+      hidden: false,
+      iconType: 'default');
   final cash = Account(
       id: 2,
       ledgerId: 1,
@@ -64,7 +65,8 @@ Widget buildWidgetPreview({
       currency: currency,
       initialBalance: 0,
       sortOrder: 2,
-      hidden: false);
+      hidden: false,
+      iconType: 'default');
   const points = [
     82000,
     82300,
