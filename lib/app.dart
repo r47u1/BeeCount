@@ -106,21 +106,10 @@ class _BeeAppState extends ConsumerState<BeeApp>
 
     // 后台刷新账本同步状态
     _refreshLedgersStatusInBackground();
-    // 先恢复本地投票缓存并记录冷启动打开（纯本地无 ID），首屏渲染后延迟 2 秒再静默检查 VoxPop
-    unawaited(ref.read(voxPopPollStateProvider.notifier).loadCached());
-    unawaited(ref
-        .read(voxPopPollStateProvider.notifier)
-        .recordAppOpen(isColdStart: true));
     // 延迟监听 AppLink，确保 context 可用
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _setupAppLinkListener();
       _setupQuickActions();
-      _pollRefreshTimer = Timer(const Duration(seconds: 2), () {
-        if (!mounted) return;
-        unawaited(ref
-            .read(voxPopPollStateProvider.notifier)
-            .refreshIfNeeded(locale: Localizations.localeOf(context)));
-      });
     });
   }
 
