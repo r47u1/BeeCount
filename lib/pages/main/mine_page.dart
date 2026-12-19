@@ -1,15 +1,11 @@
 import '../shared/scaffold/widgets/page_scaffold.dart';
-import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'mine/widgets/mine_profile.dart';
 import 'mine/bindings/mine_cloud.dart';
 import 'mine/bindings/mine_actions.dart';
-import '../../providers/github_star_provider.dart';
-import '../../services/export/share_poster_service.dart';
 import '../../utils/website_urls.dart';
 import '../shared/widgets/feature_dot.dart';
 import '../settings/help_center_page.dart';
@@ -18,7 +14,6 @@ import '../settings/appearance_settings_page.dart';
 import '../settings/automation_page.dart';
 import '../settings/about_page.dart';
 import '../report/annual_report_page.dart';
-import '../donation/donation_page.dart';
 
 class MinePage extends ConsumerWidget {
   const MinePage({super.key});
@@ -54,8 +49,6 @@ class MinePage extends ConsumerWidget {
                 ]
               ]))
         ]);
-    final stars = ref.watch(githubStarCountProvider).valueOrNull ??
-        githubStarFallbackCount;
     return V4PageScaffold(
         profileHeaderSkin: true,
         backgroundColor: BeeCardTheme.of(context).canvas,
@@ -98,37 +91,11 @@ class MinePage extends ConsumerWidget {
                   })
                 ]),
                 group(l.v4MineSupportGroup, [
-                  if (Platform.isIOS)
-                    row(l.donationTitle, l.donationEntrySubtitle, 'Heart',
-                        () => open(const DonationPage())),
-                  row(
-                      l.mineSupportAuthor,
-                      l.mineSupportAuthorSubtitle(stars.toString()),
-                      'Star',
-                      () => showMineGitHubStarGuide(context)),
                   row(
                       l.annualReportTitle,
                       l.annualReportEntrySubtitle,
                       'ChartNoAxesCombined',
                       () => open(const AnnualReportPage())),
-                  row(
-                      l.mineShareApp,
-                      l.mineShareWithFriends,
-                      'Share2',
-                      () => SharePosterService.showPosterCarouselPreview(
-                          context)),
-                  row(l.mineCopyPromoText, l.mineCopyPromoSubtitle, 'Copy',
-                      () async {
-                    await Clipboard.setData(
-                        ClipboardData(text: l.shareGuidanceCopyText));
-                    if (context.mounted) {
-                      showBeeToast(context, l.shareGuidanceCopied,
-                          tone: BeeTone.success);
-                    }
-                  }),
-                  if (Platform.isIOS)
-                    row(l.mineRateApp, l.mineRateAppSubtitle, 'Star',
-                        () => rateMineApp(context)),
                 ])
               ]))
         ]));
