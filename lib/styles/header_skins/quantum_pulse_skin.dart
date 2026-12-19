@@ -1,8 +1,8 @@
 part of '../header_skins.dart';
 
-// ============ Quantum Pulse (Holographic Atom & Energy Rings) ============
-// Tilted orbiting energy ellipses with racing photon particles, pulsing core,
-// and soft floating emerald-teal sparks.
+// ============ Quantum Pulse (Smooth Holographic Atom & Rings) ============
+// Optimized for 60/120Hz: no opaque bg fill, gentle stroke alpha, and zero
+// per-particle shader allocations inside draw loops.
 const Color _kQuantumEmerald = Color(0xFF00E676);
 const Color _kQuantumTeal = Color(0xFF00BFA5);
 
@@ -12,7 +12,7 @@ class _QuantumPulseSkin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _AnimSkinShell(
-        seconds: 12,
+        seconds: 14,
         staticFrame: 0.35,
         painterFor: (anim) => _QuantumPulsePainter(anim, isDark),
       );
@@ -30,122 +30,99 @@ class _QuantumPulsePainter extends CustomPainter {
     final t = anim.value;
     final phase = t * 2 * math.pi;
 
-    // Background gradient
-    final bgRect = Offset.zero & size;
-    canvas.drawRect(
-      bgRect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? const [Color(0xFF020C0A), Color(0xFF041A16), Color(0xFF072522)]
-              : const [Color(0xFFE6FFF4), Color(0xFFEAFFFA), Color(0xFFE0F7F4)],
-        ).createShader(bgRect),
-    );
+    // Anchor quantum core on upper-right (stays clear of text & cards)
+    final center = Offset(w * 0.78, h * 0.24);
+    final baseR = math.min(w * 0.24, h * 0.16).clamp(36.0, 96.0);
 
-    // Anchor quantum core on the right side (stays clear of left titles)
-    final center = Offset(w * 0.78, h * 0.48);
-    final baseR = math.min(w * 0.24, h * 0.46).clamp(32.0, 92.0);
-
-    // Pulsing expanding shockwave rings
+    // Gentle expanding shockwave rings
     for (int i = 0; i < 3; i++) {
       final wave = (t + i / 3) % 1.0;
-      final radius = baseR * (0.35 + wave * 1.45);
-      final alpha = (1.0 - wave) * (isDark ? 0.22 : 0.16);
+      final radius = baseR * (0.4 + wave * 1.5);
+      final alpha = math.sin(wave * math.pi) * (isDark ? 0.14 : 0.10);
       canvas.drawCircle(
         center,
         radius,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2
+          ..strokeWidth = 1.1
           ..color = _kQuantumEmerald.withValues(alpha: alpha),
       );
     }
 
-    // Core glow
-    final corePulse = 0.8 + 0.2 * math.sin(phase * 2);
+    // Core glow (single shader)
+    final corePulse = 0.88 + 0.12 * math.sin(phase);
     canvas.drawCircle(
       center,
-      baseR * 0.9 * corePulse,
+      baseR * 1.05 * corePulse,
       Paint()
         ..shader = RadialGradient(
           colors: [
-            _kQuantumEmerald.withValues(alpha: isDark ? 0.42 : 0.25),
-            _kQuantumTeal.withValues(alpha: isDark ? 0.16 : 0.10),
+            _kQuantumEmerald.withValues(alpha: isDark ? 0.24 : 0.16),
+            _kQuantumTeal.withValues(alpha: isDark ? 0.10 : 0.06),
             Colors.transparent,
           ],
         ).createShader(
-            Rect.fromCircle(center: center, radius: baseR * 0.9 * corePulse)),
+            Rect.fromCircle(center: center, radius: baseR * 1.05 * corePulse)),
     );
 
-    // 3 tilted orbiting elliptical rings with photon dots
+    // 3 tilted orbiting elliptical rings with photon dots (no per-dot shaders)
     const tilts = [-0.45, 0.35, 1.05];
     for (int i = 0; i < tilts.length; i++) {
       final rx = baseR * (1.05 + i * 0.10);
       final ry = baseR * 0.38;
       canvas.save();
       canvas.translate(center.dx, center.dy);
-      canvas.rotate(tilts[i] + math.sin(phase + i) * 0.06);
+      canvas.rotate(tilts[i] + math.sin(phase + i) * 0.04);
 
       final ringColor = i == 1 ? _kQuantumTeal : _kQuantumEmerald;
       canvas.drawOval(
         Rect.fromCenter(center: Offset.zero, width: rx * 2, height: ry * 2),
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.1
-          ..color = ringColor.withValues(alpha: isDark ? 0.48 : 0.42),
+          ..strokeWidth = 1.0
+          ..color = ringColor.withValues(alpha: isDark ? 0.32 : 0.28),
       );
 
-      // Orbiting photon particle
       final angle = phase * (i.isEven ? 1 : -1) + i * 2.1;
-      final px = math.cos(angle) * rx;
-      final py = math.sin(angle) * ry;
-      final photon = Offset(px, py);
+      final photon = Offset(math.cos(angle) * rx, math.sin(angle) * ry);
       canvas.drawCircle(
         photon,
-        9,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              ringColor.withValues(alpha: isDark ? 0.78 : 0.55),
-              Colors.transparent,
-            ],
-          ).createShader(Rect.fromCircle(center: photon, radius: 9)),
+        6.5,
+        Paint()..color = ringColor.withValues(alpha: isDark ? 0.24 : 0.18),
       );
       canvas.drawCircle(
         photon,
-        2.5,
-        Paint()..color = Colors.white.withValues(alpha: isDark ? 0.95 : 0.85),
+        2.2,
+        Paint()..color = Colors.white.withValues(alpha: isDark ? 0.88 : 0.78),
       );
 
       canvas.restore();
     }
 
-    // Center bright nucleus
+    // Center nucleus
     canvas.drawCircle(
       center,
-      4.5 * corePulse,
-      Paint()..color = _kQuantumEmerald.withValues(alpha: isDark ? 0.92 : 0.75),
+      4.2 * corePulse,
+      Paint()..color = _kQuantumEmerald.withValues(alpha: isDark ? 0.78 : 0.65),
     );
     canvas.drawCircle(
       center,
-      2.1,
-      Paint()..color = Colors.white.withValues(alpha: 0.95),
+      1.9,
+      Paint()..color = Colors.white.withValues(alpha: 0.9),
     );
 
-    // Floating energy particles scattered softly across the header
+    // Gentle floating energy dots across the page
     for (int i = 0; i < 8; i++) {
       final seed = i * 0.89;
-      final sx = w * (0.06 + (i * 0.11)) + math.sin(phase + seed) * 5;
-      final sy = h * ((0.18 + (i * 29 % 68) / 100)) + math.cos(phase + seed) * 4;
-      final a = 0.25 + 0.55 * (0.5 + 0.5 * math.sin(phase * 2 + seed));
+      final sx = w * (0.08 + i * 0.115) + math.sin(phase + seed) * 5;
+      final sy = h * (0.14 + (i * 29 % 70) / 100.0) + math.cos(phase + seed) * 4;
+      final a = 0.45 + 0.55 * (0.5 + 0.5 * math.sin(phase + seed));
       canvas.drawCircle(
         Offset(sx, sy),
-        1.6 + (i % 2) * 0.8,
+        1.7 + (i % 2) * 0.6,
         Paint()
           ..color = (i.isEven ? _kQuantumEmerald : _kQuantumTeal)
-              .withValues(alpha: (isDark ? 0.7 : 0.5) * a),
+              .withValues(alpha: (isDark ? 0.45 : 0.32) * a),
       );
     }
   }
@@ -161,7 +138,7 @@ class _QuantumPulseTabDeco extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _AnimSkinShell(
-        seconds: 12,
+        seconds: 14,
         staticFrame: 0.35,
         painterFor: (anim) => _QuantumTabPainter(anim, isDark),
       );
@@ -177,17 +154,17 @@ class _QuantumTabPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final phase = anim.value * 2 * math.pi;
-    final path = Path()..moveTo(0, h * 0.82);
-    for (double x = 0; x <= w; x += 6) {
-      final y = h * 0.82 + math.sin((x / w) * 2 * math.pi * 2 + phase) * 3.5;
+    final path = Path()..moveTo(0, h * 0.80);
+    for (double x = 0; x <= w; x += 8) {
+      final y = h * 0.80 + math.sin((x / w) * 2 * math.pi * 2 + phase) * 3.0;
       path.lineTo(x, y);
     }
     canvas.drawPath(
       path,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..color = _kQuantumEmerald.withValues(alpha: isDark ? 0.32 : 0.22),
+        ..strokeWidth = 1.5
+        ..color = _kQuantumEmerald.withValues(alpha: isDark ? 0.28 : 0.20),
     );
   }
 

@@ -1,8 +1,8 @@
 part of '../header_skins.dart';
 
-// ============ Emerald Aurora (Golden-Green Northern Lights) ============
-// Sweeping emerald-to-gold aurora curtains with rising golden firefly dust
-// and a serene northern-lights glow across both header and floating tab bar.
+// ============ Emerald Aurora (Smooth Golden-Green Northern Lights) ============
+// Optimized for 60/120Hz: no opaque full-screen bg fill, gentle shimmering
+// curtains, and zero per-particle shader allocations inside draw loops.
 const Color _kAuroraEmerald = Color(0xFF10B981);
 const Color _kAuroraGold = Color(0xFFFBBF24);
 const Color _kAuroraMint = Color(0xFF34D399);
@@ -13,7 +13,7 @@ class _EmeraldAuroraSkin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _AnimSkinShell(
-        seconds: 14,
+        seconds: 16,
         staticFrame: 0.30,
         painterFor: (anim) => _EmeraldAuroraPainter(anim, isDark),
       );
@@ -32,39 +32,26 @@ class _EmeraldAuroraPainter extends CustomPainter {
     final phase = t * 2 * math.pi;
     final bgRect = Offset.zero & size;
 
-    // Deep pine-emerald night sky / airy mint-gold daylight
-    canvas.drawRect(
-      bgRect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? const [Color(0xFF03100C), Color(0xFF062119), Color(0xFF0D2618)]
-              : const [Color(0xFFE7FFF5), Color(0xFFF1FCE9), Color(0xFFFFF8DF)],
-        ).createShader(bgRect),
-    );
-
-    // Sweeping vertical aurora curtains (3 layered ribbons)
+    // Sweeping vertical aurora curtains (3 gentle layered ribbons)
     for (int i = 0; i < 3; i++) {
-      final baseX = w * (0.20 + i * 0.30) + math.sin(phase + i * 1.9) * (w * 0.05);
+      final baseX = w * (0.18 + i * 0.32) + math.sin(phase + i * 1.9) * (w * 0.04);
       final bandW = w * (0.34 - i * 0.04);
       final path = Path()
         ..moveTo(baseX - bandW * 0.5, 0)
         ..cubicTo(
-          baseX - bandW * 0.2 + math.sin(phase + i) * 18,
-          h * 0.35,
-          baseX + bandW * 0.3 + math.cos(phase + i) * 20,
+          baseX - bandW * 0.2 + math.sin(phase + i) * 14,
+          h * 0.32,
+          baseX + bandW * 0.3 + math.cos(phase + i) * 16,
           h * 0.65,
           baseX - bandW * 0.1,
           h,
         )
         ..lineTo(baseX + bandW * 0.5, h)
         ..cubicTo(
-          baseX + bandW * 0.6 + math.cos(phase + i) * 16,
+          baseX + bandW * 0.6 + math.cos(phase + i) * 14,
           h * 0.65,
-          baseX + bandW * 0.2 + math.sin(phase + i) * 18,
-          h * 0.35,
+          baseX + bandW * 0.2 + math.sin(phase + i) * 14,
+          h * 0.32,
           baseX + bandW * 0.35,
           0,
         )
@@ -72,7 +59,7 @@ class _EmeraldAuroraPainter extends CustomPainter {
 
       final colorA = i == 1 ? _kAuroraGold : _kAuroraEmerald;
       final colorB = i == 2 ? _kAuroraGold : _kAuroraMint;
-      final shimmer = 0.72 + 0.28 * math.sin(phase * 2 + i * 2.1);
+      final shimmer = 0.78 + 0.22 * math.sin(phase + i * 2.1);
 
       canvas.drawPath(
         path,
@@ -82,65 +69,57 @@ class _EmeraldAuroraPainter extends CustomPainter {
             end: Alignment.bottomCenter,
             colors: [
               Colors.transparent,
-              colorA.withValues(alpha: (isDark ? 0.26 : 0.19) * shimmer),
-              colorB.withValues(alpha: (isDark ? 0.22 : 0.16) * shimmer),
+              colorA.withValues(alpha: (isDark ? 0.18 : 0.13) * shimmer),
+              colorB.withValues(alpha: (isDark ? 0.14 : 0.10) * shimmer),
               Colors.transparent,
             ],
-            stops: const [0.0, 0.36, 0.72, 1.0],
+            stops: const [0.0, 0.35, 0.72, 1.0],
           ).createShader(bgRect),
       );
     }
 
-    // Diagonal golden-green aurora crest sweep
-    final crest = Path()..moveTo(0, h * 0.62);
-    for (double x = 0; x <= w; x += 8) {
+    // Smooth golden-green aurora crest sweep
+    final crest = Path()..moveTo(0, h * 0.36);
+    for (double x = 0; x <= w; x += 12) {
       final norm = x / w;
-      final y = h * 0.52 +
-          math.sin(norm * 2 * math.pi * 1.0 + phase) * (h * 0.14) +
-          math.cos(norm * 2 * math.pi * 2.0 - phase) * (h * 0.04);
+      final y = h * 0.34 + math.sin(norm * 2 * math.pi + phase) * (h * 0.08);
       crest.lineTo(x, y);
     }
     canvas.drawPath(
       crest,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 22
+        ..strokeWidth = 24
         ..strokeCap = StrokeCap.round
         ..shader = LinearGradient(
           colors: [
             Colors.transparent,
-            _kAuroraEmerald.withValues(alpha: isDark ? 0.24 : 0.16),
-            _kAuroraGold.withValues(alpha: isDark ? 0.28 : 0.20),
-            _kAuroraMint.withValues(alpha: isDark ? 0.22 : 0.15),
+            _kAuroraEmerald.withValues(alpha: isDark ? 0.16 : 0.11),
+            _kAuroraGold.withValues(alpha: isDark ? 0.20 : 0.14),
+            _kAuroraMint.withValues(alpha: isDark ? 0.14 : 0.10),
             Colors.transparent,
           ],
         ).createShader(bgRect),
     );
 
-    // Rising golden firefly stardust
-    for (int i = 0; i < 12; i++) {
+    // Rising golden firefly dust (concentric circles = zero shader churn)
+    for (int i = 0; i < 10; i++) {
       final seed = i * 1.37;
       final progress = (t + (i * 0.19)) % 1.0;
-      final px = w * (((i * 61) % 90 + 5) / 100.0) + math.sin(phase + seed) * 6;
-      final py = h * (1.05 - progress * 1.10);
+      final px = w * (((i * 61) % 90 + 5) / 100.0) + math.sin(phase + seed) * 5;
+      final py = h * (1.02 - progress * 1.04);
       final fade = math.sin(progress * math.pi);
       final color = i.isEven ? _kAuroraGold : _kAuroraMint;
-      final r = i % 3 == 0 ? 2.1 : 1.4;
+      final r = i % 3 == 0 ? 2.0 : 1.4;
       canvas.drawCircle(
         Offset(px, py),
-        r * 4.0,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              color.withValues(alpha: (isDark ? 0.42 : 0.28) * fade),
-              Colors.transparent,
-            ],
-          ).createShader(Rect.fromCircle(center: Offset(px, py), radius: r * 4.0)),
+        r * 3.0,
+        Paint()..color = color.withValues(alpha: (isDark ? 0.14 : 0.10) * fade),
       );
       canvas.drawCircle(
         Offset(px, py),
-        r * 0.75,
-        Paint()..color = color.withValues(alpha: (isDark ? 0.92 : 0.72) * fade),
+        r * 0.85,
+        Paint()..color = color.withValues(alpha: (isDark ? 0.72 : 0.56) * fade),
       );
     }
   }
@@ -156,7 +135,7 @@ class _EmeraldAuroraTabDeco extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _AnimSkinShell(
-        seconds: 14,
+        seconds: 16,
         staticFrame: 0.30,
         painterFor: (anim) => _EmeraldAuroraTabPainter(anim, isDark),
       );
@@ -171,19 +150,19 @@ class _EmeraldAuroraTabPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final x = w * (0.5 + 0.42 * math.sin(anim.value * 2 * math.pi));
+    final x = w * (0.5 + 0.40 * math.sin(anim.value * 2 * math.pi));
     final c = Offset(x, h * 0.5);
     canvas.drawCircle(
       c,
-      h * 1.5,
+      h * 1.4,
       Paint()
         ..shader = RadialGradient(
           colors: [
-            _kAuroraGold.withValues(alpha: isDark ? 0.22 : 0.16),
-            _kAuroraEmerald.withValues(alpha: isDark ? 0.16 : 0.12),
+            _kAuroraGold.withValues(alpha: isDark ? 0.18 : 0.12),
+            _kAuroraEmerald.withValues(alpha: isDark ? 0.13 : 0.09),
             Colors.transparent,
           ],
-        ).createShader(Rect.fromCircle(center: c, radius: h * 1.5)),
+        ).createShader(Rect.fromCircle(center: c, radius: h * 1.4)),
     );
   }
 

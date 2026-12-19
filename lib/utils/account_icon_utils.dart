@@ -132,6 +132,7 @@ class AccountDisplayIcon extends StatelessWidget {
           width: size,
           height: size,
           fit: BoxFit.cover,
+          gaplessPlayback: true,
         ),
       );
     }
@@ -145,32 +146,25 @@ class AccountDisplayIcon extends StatelessWidget {
         if (file.existsSync()) {
           return ClipRRect(
             borderRadius: BorderRadius.circular(size * 0.24),
-            child: Image.file(file, width: size, height: size, fit: BoxFit.cover),
+            child: Image.file(
+              file,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              gaplessPlayback: true,
+            ),
           );
         }
       }
-      return FutureBuilder<String>(
-        future: CustomIconService().resolveIconPath(customIconPath!),
-        builder: (context, snapshot) {
-          final resolved = snapshot.data;
-          if (resolved != null && File(resolved).existsSync()) {
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(size * 0.24),
-              child: Image.file(
-                File(resolved),
-                width: size,
-                height: size,
-                fit: BoxFit.cover,
-              ),
-            );
-          }
-          return AccountTypeIcon(
-            type: type,
-            size: size,
-            color: color,
-            monochrome: monochrome,
-          );
-        },
+      return _CachedAccountImageIcon(
+        relativePath: customIconPath!,
+        size: size,
+        fallback: AccountTypeIcon(
+          type: type,
+          size: size,
+          color: color,
+          monochrome: monochrome,
+        ),
       );
     }
 
@@ -189,6 +183,66 @@ class AccountDisplayIcon extends StatelessWidget {
       size: size,
       color: color,
       monochrome: monochrome,
+    );
+  }
+}
+
+/// Caches the path resolution [Future] so parent rebuilds never flash the
+/// fallback icon.
+class _CachedAccountImageIcon extends StatefulWidget {
+  const _CachedAccountImageIcon({
+    required this.relativePath,
+    required this.size,
+    required this.fallback,
+  });
+
+  final String relativePath;
+  final double size;
+  final Widget fallback;
+
+  @override
+  State<_CachedAccountImageIcon> createState() =>
+      _CachedAccountImageIconState();
+}
+
+class _CachedAccountImageIconState extends State<_CachedAccountImageIcon> {
+  late Future<String> _resolvedFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolvedFuture = CustomIconService().resolveIconPath(widget.relativePath);
+  }
+
+  @override
+  void didUpdateWidget(covariant _CachedAccountImageIcon oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.relativePath != widget.relativePath) {
+      _resolvedFuture =
+          CustomIconService().resolveIconPath(widget.relativePath);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: _resolvedFuture,
+      builder: (context, snapshot) {
+        final resolved = snapshot.data;
+        if (resolved != null && File(resolved).existsSync()) {
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(widget.size * 0.24),
+            child: Image.file(
+              File(resolved),
+              width: widget.size,
+              height: widget.size,
+              fit: BoxFit.cover,
+              gaplessPlayback: true,
+            ),
+          );
+        }
+        return widget.fallback;
+      },
     );
   }
 }

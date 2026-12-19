@@ -150,7 +150,10 @@ class _CategoryEditPageState extends ConsumerState<CategoryEditPage>
                       const SizedBox(height: 12),
                       _customEmojiSection(context),
                       const Divider(height: 24),
-                      BeeCategoryIconEditor(
+                      AnimatedOpacity(
+                        duration: const Duration(milliseconds: 180),
+                        opacity: _useEmoji ? 0.45 : 1.0,
+                        child: BeeCategoryIconEditor(
                           source: _iconSource,
                           value: _icon,
                           enabled: !_busy,
@@ -211,7 +214,11 @@ class _CategoryEditPageState extends ConsumerState<CategoryEditPage>
                                 _iconSource = BeeCategoryIconSource.preset;
                                 _useEmoji = false;
                               }),
-                          onChooseImage: _pickIcon)
+                          onChooseImage: () {
+                            setState(() => _useEmoji = false);
+                            _pickIcon();
+                          }),
+                      ),
                     ])),
                 if (isEditing)
                   BeeSurface(
