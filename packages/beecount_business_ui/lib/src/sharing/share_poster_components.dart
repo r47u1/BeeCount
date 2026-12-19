@@ -130,9 +130,6 @@ class BeePosterFooter extends StatelessWidget {
                 Text(caption,
                     style: const TextStyle(
                         fontSize: 15, height: 1.8, color: BeePaper.muted)),
-                const Text('github.com/TNT-Likely/BeeCount',
-                    style: TextStyle(
-                        fontSize: 14, height: 1.8, color: BeePaper.muted))
               ])),
           if (qr != null) ...[
             const SizedBox(width: 22),

@@ -43,7 +43,7 @@ Widget posterBrand(AppLocalizations l, Color accent,
         captionSize: captionSize);
 Widget posterHeader(AppLocalizations l, Color accent, String caption) =>
     BeePosterHeader(brand: posterBrand(l, accent), caption: caption);
-Widget posterFooter(AppLocalizations l, {String? campaign, bool qr = true}) =>
+Widget posterFooter(AppLocalizations l, {String? campaign, bool qr = false}) =>
     BeePosterFooter(
         slogan: l.sharePosterSlogan,
         caption: l.appPromoFooterText,
