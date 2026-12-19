@@ -11,7 +11,7 @@ class YearSummaryPoster extends StatelessWidget {
       required this.data,
       required this.primaryColor,
       this.hideIncome = false,
-      this.currencyCode = 'CNY',
+      this.currencyCode = 'SAR',
       this.communityMark});
   final YearSummaryPosterData data;
   final Color primaryColor;

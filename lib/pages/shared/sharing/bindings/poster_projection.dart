@@ -12,7 +12,7 @@ import '../../branding/bee_artwork.dart';
 
 /// Formatting and original project links live at the App boundary, not in UI.
 String posterMoney(double value, AppLocalizations l,
-        {String currency = 'CNY', bool hidden = false}) =>
+        {String currency = 'SAR', bool hidden = false}) =>
     hidden
         ? '**'
         : '${getCurrencySymbol(currency)}${NumberFormat('#,##0.00', l.localeName).format(value)}';
@@ -51,7 +51,7 @@ Widget posterFooter(AppLocalizations l, {String? campaign, bool qr = false}) =>
 
 List<BeePosterCategory> posterCategories(
         BuildContext context, List<CategoryTotal> items, AppLocalizations l,
-        {String currency = 'CNY',
+        {String currency = 'SAR',
         bool hidden = false,
         String kind = 'expense'}) =>
     items

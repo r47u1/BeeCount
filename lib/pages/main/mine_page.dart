@@ -4,10 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'mine/widgets/mine_profile.dart';
-import 'mine/bindings/mine_actions.dart';
-import '../../utils/website_urls.dart';
 import '../shared/widgets/feature_dot.dart';
-import '../settings/help_center_page.dart';
 import '../settings/data_management_page.dart';
 import '../settings/appearance_settings_page.dart';
 import '../settings/automation_page.dart';
@@ -79,14 +76,6 @@ class MinePage extends ConsumerWidget {
                 group(l.v4MineHelpGroup, [
                   row(l.about, l.aboutDesc, 'Info',
                       () => open(const AboutPage())),
-                  row(l.mineHelp, l.mineHelpSubtitle, 'CircleHelp', () async {
-                    if (kHelpCenterInApp) {
-                      open(const HelpCenterPage());
-                    } else {
-                      await tryOpenMineUrl(Uri.parse(
-                          WebsiteUrls.docs(Localizations.localeOf(context))));
-                    }
-                  })
                 ]),
                 group(l.v4MineSupportGroup, [
                   row(

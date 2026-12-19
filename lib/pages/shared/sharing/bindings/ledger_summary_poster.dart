@@ -11,7 +11,7 @@ class LedgerSummaryPoster extends StatelessWidget {
       required this.data,
       required this.primaryColor,
       this.hideIncome = false,
-      this.currencyCode = 'CNY',
+      this.currencyCode = 'SAR',
       this.communityMark});
   final LedgerSummaryPosterData data;
   final Color primaryColor;

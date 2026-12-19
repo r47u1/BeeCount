@@ -97,24 +97,33 @@ class HomeOverview extends ConsumerWidget {
               height: 64,
               child: Row(
                 children: [
-                  avatarWidget,
+                  InkWell(
+                    onTap: () => ref.read(bottomTabIndexProvider.notifier).state = 3,
+                    borderRadius: BorderRadius.circular(24),
+                    child: avatarWidget,
+                  ),
                   const SizedBox(width: 11),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          headerTitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                height: 1.15,
-                              ),
+                        InkWell(
+                          onTap: () =>
+                              ref.read(bottomTabIndexProvider.notifier).state = 3,
+                          borderRadius: BorderRadius.circular(6),
+                          child: Text(
+                            headerTitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.15,
+                                ),
+                          ),
                         ),
                         const SizedBox(height: 3),
                         InkWell(

@@ -11,7 +11,7 @@ class MonthSummaryPoster extends StatelessWidget {
       required this.data,
       required this.primaryColor,
       this.hideIncome = false,
-      this.currencyCode = 'CNY',
+      this.currencyCode = 'SAR',
       this.communityMark});
   final MonthSummaryPosterData data;
   final Color primaryColor;
