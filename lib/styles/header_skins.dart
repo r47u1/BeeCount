@@ -9,6 +9,9 @@ part 'header_skins/skin_common.dart';
 part 'header_skins/anniversary_skin.dart';
 part 'header_skins/aurora_skin.dart';
 part 'header_skins/mountains_skin.dart';
+part 'header_skins/cyber_grid_skin.dart';
+part 'header_skins/quantum_pulse_skin.dart';
+part 'header_skins/solar_flare_skin.dart';
 part 'header_skins/community_skins.dart';
 part 'header_skins/page_composition.dart';
 
@@ -200,6 +203,33 @@ final List<HeaderSkin> kHeaderSkins = [
       isAnimated: true,
       boundPrimary: _kStarlitHiveSpec.accentDay,
       badge: 'Co-Creator'),
+  HeaderSkin(
+      id: 'cyber_grid',
+      group: HeaderSkinGroup.gradient,
+      nameOf: (_) => 'Cyber Grid',
+      builder: (p, d) => _CyberGridSkin(d),
+      tabBarBuilder: (p, d) => _CyberGridTabDeco(d),
+      isAnimated: true,
+      boundPrimary: _kCyberCyan,
+      badge: 'NEW'),
+  HeaderSkin(
+      id: 'quantum_pulse',
+      group: HeaderSkinGroup.gradient,
+      nameOf: (_) => 'Quantum Pulse',
+      builder: (p, d) => _QuantumPulseSkin(d),
+      tabBarBuilder: (p, d) => _QuantumPulseTabDeco(d),
+      isAnimated: true,
+      boundPrimary: _kQuantumEmerald,
+      badge: 'NEW'),
+  HeaderSkin(
+      id: 'solar_flare',
+      group: HeaderSkinGroup.gradient,
+      nameOf: (_) => 'Solar Flare',
+      builder: (p, d) => _SolarFlareSkin(d),
+      tabBarBuilder: (p, d) => _SolarFlareTabDeco(d),
+      isAnimated: true,
+      boundPrimary: _kSolarViolet,
+      badge: 'NEW'),
   HeaderSkin(
       id: 'aurora',
       group: HeaderSkinGroup.gradient,
