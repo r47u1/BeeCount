@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'mine/widgets/mine_profile.dart';
-import 'mine/bindings/mine_cloud.dart';
 import 'mine/bindings/mine_actions.dart';
 import '../../utils/website_urls.dart';
 import '../shared/widgets/feature_dot.dart';
@@ -68,7 +67,6 @@ class MinePage extends ConsumerWidget {
                       17, 0, 17, MediaQuery.paddingOf(context).bottom + 16),
                   children: [
                 const MineProfileBinding(),
-                group(l.v4MineCloudGroup, [const MineCloudBinding()]),
                 group(l.v4MineFeaturesGroup, [
                   row(l.dataManagement, l.dataManagementDesc, 'Database',
                       () => open(const DataManagementPage())),

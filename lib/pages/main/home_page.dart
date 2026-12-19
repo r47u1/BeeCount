@@ -22,7 +22,6 @@ import '../../utils/month_range.dart';
 import '../../services/export/share_poster_service.dart';
 import '../report/annual_report_page.dart';
 import '../calendar/calendar_page.dart';
-import '../cloud/beecount_cloud_sync_page.dart';
 import '../settings/poll_webview_page.dart';
 import '../shared/selectors/ledger_picker_sheet.dart';
 import 'ledgers_page_new.dart';
@@ -290,10 +289,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     builder: (_) => AnnualReportPage(initialYear: year))),
             onBudget: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => const BudgetPage())),
-            onCloudVersion: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (_) => const BeeCountCloudSyncPage())),
+            onCloudVersion: () {},
             onPoll: (poll) => openVoxPopPollPage(context, poll)),
         journal: HomeJournalFrame(
             key: _journalFrameKey,
