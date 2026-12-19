@@ -47,7 +47,7 @@ abstract class AccountRepository {
     required int ledgerId,
     required String name,
     String type = 'cash',
-    String currency = 'CNY',
+    String currency = 'SAR',
     double initialBalance = 0.0,
     double? creditLimit,
     int? billingDay,
@@ -56,6 +56,9 @@ abstract class AccountRepository {
     String? cardLastFour,
     String? note,
     String? syncId,
+    String? icon,
+    String iconType = 'default',
+    String? customIconPath,
   });
 
   /// 按 name 取账户(name 全局唯一,账户跨账本可用);不存在则建一条。
@@ -67,7 +70,7 @@ abstract class AccountRepository {
     required String name,
     int ledgerId = 0,
     String type = 'cash',
-    String currency = 'CNY',
+    String currency = 'SAR',
     double initialBalance = 0.0,
   });
 
@@ -90,6 +93,10 @@ abstract class AccountRepository {
     String? note,
     bool clearMetadataFields = false,
     bool? hidden,
+    String? icon,
+    String? iconType,
+    String? customIconPath,
+    bool clearIconFields = false,
   });
 
   /// 隐藏 / 恢复账户(账户隐藏 #240)。内部走 [updateAccount] → 记

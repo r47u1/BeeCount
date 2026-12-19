@@ -1,5 +1,5 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -707,7 +707,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchBatchMode => 'Групповые действия';
 
   @override
-  String searchBatchModeWithCount(Object selected, Object total) {
+  String searchBatchModeWithCount(int selected, int total) {
     return 'Групповые действия ($selected/$total)';
   }
 
@@ -721,7 +721,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchDeselectAll => 'Снять выделение';
 
   @override
-  String searchSelectedCount(Object count) {
+  String searchSelectedCount(int count) {
     return 'Выбрано: $count';
   }
 
@@ -751,7 +751,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchBatchSetNoteTitle => 'Общая заметка';
 
   @override
-  String searchBatchSetNoteMessage(Object count) {
+  String searchBatchSetNoteMessage(int count) {
     return 'Для выбранных транзакций будет установлена общая заметка. Выбрано: $count';
   }
 
@@ -772,27 +772,27 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String searchBatchDeleteFailed(Object error) {
+  String searchBatchDeleteFailed(String error) {
     return 'Не удалось удалить: $error';
   }
 
   @override
-  String searchBatchSetNoteSuccess(Object count) {
+  String searchBatchSetNoteSuccess(int count) {
     return 'Заметка сохранена. Обновлено транзакций: $count';
   }
 
   @override
-  String searchBatchSetNoteFailed(Object error) {
+  String searchBatchSetNoteFailed(String error) {
     return 'Не удалось сохранить заметку: $error';
   }
 
   @override
-  String searchBatchChangeCategorySuccess(Object count) {
+  String searchBatchChangeCategorySuccess(int count) {
     return 'Категория изменена. Обновлено транзакций: $count';
   }
 
   @override
-  String searchBatchChangeCategoryFailed(Object error) {
+  String searchBatchChangeCategoryFailed(String error) {
     return 'Не удалось изменить категорию: $error';
   }
 
@@ -938,7 +938,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ledgersClear => 'Очистить ведомость';
 
   @override
-  String ledgersClearMessage(Object name) {
+  String ledgersClearMessage(String name) {
     return 'Удалить все транзакции из ведомости «$name»? Это действие нельзя отменить.\\nСама ведомость сохранится, удалятся только транзакции.';
   }
 
@@ -976,7 +976,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ledgersDeleteLocalTitle => 'Удаление локальной ведомости';
 
   @override
-  String ledgersDeleteLocalMessage(Object name) {
+  String ledgersDeleteLocalMessage(String name) {
     return 'Удалить локальную ведомость «$name»?\\nРезервная копия останется в облаке, и вы сможете в любое время восстановить ведомость.';
   }
 
@@ -2423,7 +2423,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get categoryShareScopeAll => 'Все категории';
 
   @override
-  String categoryShareSuccess(Object path) {
+  String categoryShareSuccess(String path) {
     return 'Сохранено: $path';
   }
 

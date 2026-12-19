@@ -62,10 +62,6 @@ class _ImportControlsState extends ConsumerState<ImportControls> {
                   options: [
                     BeeImportOption(
                         BillSourceType.generic, l.importBillTypeGeneric),
-                    BeeImportOption(
-                        BillSourceType.alipay, l.importBillTypeAlipay),
-                    BeeImportOption(
-                        BillSourceType.wechat, l.importBillTypeWechat),
                   ],
                   onChanged: _reading
                       ? null

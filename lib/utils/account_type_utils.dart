@@ -32,7 +32,7 @@ bool isLiabilityType(String type) {
 
 /// 估值账户类型（资产类）
 const valuationOnlyAssetTypes = [
-  'real_estate', 'vehicle', 'investment', 'insurance', 'social_fund',
+  'real_estate', 'vehicle', 'investment', 'insurance',
 ];
 
 /// 估值账户类型（负债类）
@@ -52,14 +52,14 @@ bool isTradableType(String type) => !isValuationOnlyType(type);
 
 /// 账户类型常量（完整排序）
 const accountTypeOrder = [
-  'cash', 'bank_card', 'credit_card', 'alipay', 'wechat', 'other',
-  'real_estate', 'vehicle', 'investment', 'insurance', 'social_fund', 'loan',
+  'cash', 'bank_card', 'credit_card', 'other',
+  'real_estate', 'vehicle', 'investment', 'insurance', 'loan',
 ];
 
 /// 资产类型排序
 const assetTypeOrder = [
-  'cash', 'bank_card', 'alipay', 'wechat', 'other',
-  'real_estate', 'vehicle', 'investment', 'insurance', 'social_fund',
+  'cash', 'bank_card', 'other',
+  'real_estate', 'vehicle', 'investment', 'insurance',
 ];
 
 /// 负债类型排序

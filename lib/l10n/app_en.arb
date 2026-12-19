@@ -427,10 +427,27 @@
   "searchNoResults": "No matching results found",
   "searchBatchMode": "Batch Operations",
   "searchBatchModeWithCount": "Batch Operations ({selected}/{total})",
+  "@searchBatchModeWithCount": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "searchExitBatchMode": "Exit Batch Mode",
   "searchSelectAll": "Select All",
   "searchDeselectAll": "Deselect All",
   "searchSelectedCount": "{count} selected",
+  "@searchSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchBatchSetNote": "Set Note",
   "searchBatchChangeCategory": "Change Category",
   "searchBatchDeleteConfirmTitle": "Confirm Delete",
@@ -444,6 +461,13 @@
   },
   "searchBatchSetNoteTitle": "Batch Set Note",
   "searchBatchSetNoteMessage": "Set the same note for the selected {count} transactions",
+  "@searchBatchSetNoteMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchBatchSetNoteHint": "Enter note content (leave empty to clear notes)",
   "searchBatchDeleteSuccess": "Successfully deleted {count} transactions",
   "@searchBatchDeleteSuccess": {
@@ -454,10 +478,45 @@
     }
   },
   "searchBatchDeleteFailed": "Delete failed: {error}",
+  "@searchBatchDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "searchBatchSetNoteSuccess": "Successfully set note for {count} transactions",
+  "@searchBatchSetNoteSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchBatchSetNoteFailed": "Set note failed: {error}",
+  "@searchBatchSetNoteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "searchBatchChangeCategorySuccess": "Successfully changed category for {count} transactions",
+  "@searchBatchChangeCategorySuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchBatchChangeCategoryFailed": "Change category failed: {error}",
+  "@searchBatchChangeCategoryFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "searchResultsCount": "{count} results",
   "@searchResultsCount": {
     "placeholders": {
@@ -516,6 +575,13 @@
   "ledgersNew": "New Ledger",
   "ledgersClear": "Clear Ledger",
   "ledgersClearMessage": "Are you sure to clear all transactions in ledger \"{name}\"? This action cannot be undone.\\nThe ledger will be kept, only transaction data will be deleted.",
+  "@ledgersClearMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "ledgerDefaultName": "Default Ledger",
   "ledgersEdit": "Edit Ledger",
   "ledgersDelete": "Delete Ledger",
@@ -528,6 +594,13 @@
   "ledgersDeleteLocal": "Delete Local Ledger Only",
   "ledgersDeleteLocalTitle": "Delete Local Ledger",
   "ledgersDeleteLocalMessage": "Are you sure to delete local ledger \"{name}\"?\\nCloud backup will be kept and you can restore it anytime.",
+  "@ledgersDeleteLocalMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "ledgersDeleteLocalSuccess": "Local ledger deleted",
   "ledgersName": "Name",
   "ledgersDefaultLedgerName": "Default Ledger",
@@ -1147,6 +1220,13 @@
   "categoryShareScopeIncome": "Income categories only",
   "categoryShareScopeAll": "All categories",
   "categoryShareSuccess": "Saved to {path}",
+  "@categoryShareSuccess": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
   "categoryShareSubject": "BeeCount Category Configuration",
   "categoryShareFailed": "Share failed",
   "categoryImportInvalidFile": "Please select a category package file (.zip)",

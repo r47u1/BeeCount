@@ -29,7 +29,7 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
       'currency', aliasedName, false,
       type: DriftSqlType.string,
       requiredDuringInsert: false,
-      defaultValue: const Constant('CNY'));
+      defaultValue: const Constant('SAR'));
   static const VerificationMeta _typeMeta = const VerificationMeta('type');
   @override
   late final GeneratedColumn<String> type = GeneratedColumn<String>(
@@ -576,7 +576,7 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
       'currency', aliasedName, false,
       type: DriftSqlType.string,
       requiredDuringInsert: false,
-      defaultValue: const Constant('CNY'));
+      defaultValue: const Constant('SAR'));
   static const VerificationMeta _initialBalanceMeta =
       const VerificationMeta('initialBalance');
   @override
@@ -654,6 +654,25 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
       defaultConstraints:
           GeneratedColumn.constraintIsAlways('CHECK ("hidden" IN (0, 1))'),
       defaultValue: const Constant(false));
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+      'icon', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _iconTypeMeta =
+      const VerificationMeta('iconType');
+  @override
+  late final GeneratedColumn<String> iconType = GeneratedColumn<String>(
+      'icon_type', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('default'));
+  static const VerificationMeta _customIconPathMeta =
+      const VerificationMeta('customIconPath');
+  @override
+  late final GeneratedColumn<String> customIconPath = GeneratedColumn<String>(
+      'custom_icon_path', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -672,7 +691,10 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
         cardLastFour,
         note,
         syncId,
-        hidden
+        hidden,
+        icon,
+        iconType,
+        customIconPath
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -765,6 +787,20 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
       context.handle(_hiddenMeta,
           hidden.isAcceptableOrUnknown(data['hidden']!, _hiddenMeta));
     }
+    if (data.containsKey('icon')) {
+      context.handle(
+          _iconMeta, icon.isAcceptableOrUnknown(data['icon']!, _iconMeta));
+    }
+    if (data.containsKey('icon_type')) {
+      context.handle(_iconTypeMeta,
+          iconType.isAcceptableOrUnknown(data['icon_type']!, _iconTypeMeta));
+    }
+    if (data.containsKey('custom_icon_path')) {
+      context.handle(
+          _customIconPathMeta,
+          customIconPath.isAcceptableOrUnknown(
+              data['custom_icon_path']!, _customIconPathMeta));
+    }
     return context;
   }
 
@@ -808,6 +844,12 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
           .read(DriftSqlType.string, data['${effectivePrefix}sync_id']),
       hidden: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}hidden'])!,
+      icon: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}icon']),
+      iconType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}icon_type'])!,
+      customIconPath: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}custom_icon_path']),
     );
   }
 
@@ -838,6 +880,9 @@ class Account extends DataClass implements Insertable<Account> {
   /// 隐藏:true 时该账户不再出现在记账/转账/周期选择器,账户管理页移入「已隐藏」分区。
   /// 仍计入账户余额、净资产、资产构成、净值趋势(.docs/account-archive/01 §二 D1)。
   final bool hidden;
+  final String? icon;
+  final String iconType;
+  final String? customIconPath;
   const Account(
       {required this.id,
       required this.ledgerId,
@@ -855,7 +900,10 @@ class Account extends DataClass implements Insertable<Account> {
       this.cardLastFour,
       this.note,
       this.syncId,
-      required this.hidden});
+      required this.hidden,
+      this.icon,
+      required this.iconType,
+      this.customIconPath});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -894,6 +942,13 @@ class Account extends DataClass implements Insertable<Account> {
       map['sync_id'] = Variable<String>(syncId);
     }
     map['hidden'] = Variable<bool>(hidden);
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
+    map['icon_type'] = Variable<String>(iconType);
+    if (!nullToAbsent || customIconPath != null) {
+      map['custom_icon_path'] = Variable<String>(customIconPath);
+    }
     return map;
   }
 
@@ -931,6 +986,11 @@ class Account extends DataClass implements Insertable<Account> {
       syncId:
           syncId == null && nullToAbsent ? const Value.absent() : Value(syncId),
       hidden: Value(hidden),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+      iconType: Value(iconType),
+      customIconPath: customIconPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customIconPath),
     );
   }
 
@@ -955,6 +1015,9 @@ class Account extends DataClass implements Insertable<Account> {
       note: serializer.fromJson<String?>(json['note']),
       syncId: serializer.fromJson<String?>(json['syncId']),
       hidden: serializer.fromJson<bool>(json['hidden']),
+      icon: serializer.fromJson<String?>(json['icon']),
+      iconType: serializer.fromJson<String>(json['iconType']),
+      customIconPath: serializer.fromJson<String?>(json['customIconPath']),
     );
   }
   @override
@@ -978,6 +1041,9 @@ class Account extends DataClass implements Insertable<Account> {
       'note': serializer.toJson<String?>(note),
       'syncId': serializer.toJson<String?>(syncId),
       'hidden': serializer.toJson<bool>(hidden),
+      'icon': serializer.toJson<String?>(icon),
+      'iconType': serializer.toJson<String>(iconType),
+      'customIconPath': serializer.toJson<String?>(customIconPath),
     };
   }
 
@@ -998,7 +1064,10 @@ class Account extends DataClass implements Insertable<Account> {
           Value<String?> cardLastFour = const Value.absent(),
           Value<String?> note = const Value.absent(),
           Value<String?> syncId = const Value.absent(),
-          bool? hidden}) =>
+          bool? hidden,
+          Value<String?> icon = const Value.absent(),
+          String? iconType,
+          Value<String?> customIconPath = const Value.absent()}) =>
       Account(
         id: id ?? this.id,
         ledgerId: ledgerId ?? this.ledgerId,
@@ -1019,6 +1088,10 @@ class Account extends DataClass implements Insertable<Account> {
         note: note.present ? note.value : this.note,
         syncId: syncId.present ? syncId.value : this.syncId,
         hidden: hidden ?? this.hidden,
+        icon: icon.present ? icon.value : this.icon,
+        iconType: iconType ?? this.iconType,
+        customIconPath:
+            customIconPath.present ? customIconPath.value : this.customIconPath,
       );
   Account copyWithCompanion(AccountsCompanion data) {
     return Account(
@@ -1047,6 +1120,11 @@ class Account extends DataClass implements Insertable<Account> {
       note: data.note.present ? data.note.value : this.note,
       syncId: data.syncId.present ? data.syncId.value : this.syncId,
       hidden: data.hidden.present ? data.hidden.value : this.hidden,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      iconType: data.iconType.present ? data.iconType.value : this.iconType,
+      customIconPath: data.customIconPath.present
+          ? data.customIconPath.value
+          : this.customIconPath,
     );
   }
 
@@ -1069,7 +1147,10 @@ class Account extends DataClass implements Insertable<Account> {
           ..write('cardLastFour: $cardLastFour, ')
           ..write('note: $note, ')
           ..write('syncId: $syncId, ')
-          ..write('hidden: $hidden')
+          ..write('hidden: $hidden, ')
+          ..write('icon: $icon, ')
+          ..write('iconType: $iconType, ')
+          ..write('customIconPath: $customIconPath')
           ..write(')'))
         .toString();
   }
@@ -1092,7 +1173,10 @@ class Account extends DataClass implements Insertable<Account> {
       cardLastFour,
       note,
       syncId,
-      hidden);
+      hidden,
+      icon,
+      iconType,
+      customIconPath);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1113,7 +1197,10 @@ class Account extends DataClass implements Insertable<Account> {
           other.cardLastFour == this.cardLastFour &&
           other.note == this.note &&
           other.syncId == this.syncId &&
-          other.hidden == this.hidden);
+          other.hidden == this.hidden &&
+          other.icon == this.icon &&
+          other.iconType == this.iconType &&
+          other.customIconPath == this.customIconPath);
 }
 
 class AccountsCompanion extends UpdateCompanion<Account> {
@@ -1134,6 +1221,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
   final Value<String?> note;
   final Value<String?> syncId;
   final Value<bool> hidden;
+  final Value<String?> icon;
+  final Value<String> iconType;
+  final Value<String?> customIconPath;
   const AccountsCompanion({
     this.id = const Value.absent(),
     this.ledgerId = const Value.absent(),
@@ -1152,6 +1242,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.note = const Value.absent(),
     this.syncId = const Value.absent(),
     this.hidden = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.iconType = const Value.absent(),
+    this.customIconPath = const Value.absent(),
   });
   AccountsCompanion.insert({
     this.id = const Value.absent(),
@@ -1171,6 +1264,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.note = const Value.absent(),
     this.syncId = const Value.absent(),
     this.hidden = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.iconType = const Value.absent(),
+    this.customIconPath = const Value.absent(),
   })  : ledgerId = Value(ledgerId),
         name = Value(name);
   static Insertable<Account> custom({
@@ -1191,6 +1287,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     Expression<String>? note,
     Expression<String>? syncId,
     Expression<bool>? hidden,
+    Expression<String>? icon,
+    Expression<String>? iconType,
+    Expression<String>? customIconPath,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1210,6 +1309,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       if (note != null) 'note': note,
       if (syncId != null) 'sync_id': syncId,
       if (hidden != null) 'hidden': hidden,
+      if (icon != null) 'icon': icon,
+      if (iconType != null) 'icon_type': iconType,
+      if (customIconPath != null) 'custom_icon_path': customIconPath,
     });
   }
 
@@ -1230,7 +1332,10 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       Value<String?>? cardLastFour,
       Value<String?>? note,
       Value<String?>? syncId,
-      Value<bool>? hidden}) {
+      Value<bool>? hidden,
+      Value<String?>? icon,
+      Value<String>? iconType,
+      Value<String?>? customIconPath}) {
     return AccountsCompanion(
       id: id ?? this.id,
       ledgerId: ledgerId ?? this.ledgerId,
@@ -1249,6 +1354,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       note: note ?? this.note,
       syncId: syncId ?? this.syncId,
       hidden: hidden ?? this.hidden,
+      icon: icon ?? this.icon,
+      iconType: iconType ?? this.iconType,
+      customIconPath: customIconPath ?? this.customIconPath,
     );
   }
 
@@ -1306,6 +1414,15 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     if (hidden.present) {
       map['hidden'] = Variable<bool>(hidden.value);
     }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (iconType.present) {
+      map['icon_type'] = Variable<String>(iconType.value);
+    }
+    if (customIconPath.present) {
+      map['custom_icon_path'] = Variable<String>(customIconPath.value);
+    }
     return map;
   }
 
@@ -1328,7 +1445,10 @@ class AccountsCompanion extends UpdateCompanion<Account> {
           ..write('cardLastFour: $cardLastFour, ')
           ..write('note: $note, ')
           ..write('syncId: $syncId, ')
-          ..write('hidden: $hidden')
+          ..write('hidden: $hidden, ')
+          ..write('icon: $icon, ')
+          ..write('iconType: $iconType, ')
+          ..write('customIconPath: $customIconPath')
           ..write(')'))
         .toString();
   }
@@ -10336,7 +10456,7 @@ class $SharedLedgerAccountsTable extends SharedLedgerAccounts
       'currency', aliasedName, false,
       type: DriftSqlType.string,
       requiredDuringInsert: false,
-      defaultValue: const Constant('CNY'));
+      defaultValue: const Constant('SAR'));
   static const VerificationMeta _noteMeta = const VerificationMeta('note');
   @override
   late final GeneratedColumn<String> note = GeneratedColumn<String>(
@@ -13554,6 +13674,9 @@ typedef $$AccountsTableCreateCompanionBuilder = AccountsCompanion Function({
   Value<String?> note,
   Value<String?> syncId,
   Value<bool> hidden,
+  Value<String?> icon,
+  Value<String> iconType,
+  Value<String?> customIconPath,
 });
 typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
   Value<int> id,
@@ -13573,6 +13696,9 @@ typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
   Value<String?> note,
   Value<String?> syncId,
   Value<bool> hidden,
+  Value<String?> icon,
+  Value<String> iconType,
+  Value<String?> customIconPath,
 });
 
 class $$AccountsTableFilterComposer
@@ -13635,6 +13761,16 @@ class $$AccountsTableFilterComposer
 
   ColumnFilters<bool> get hidden => $composableBuilder(
       column: $table.hidden, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get icon => $composableBuilder(
+      column: $table.icon, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get iconType => $composableBuilder(
+      column: $table.iconType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get customIconPath => $composableBuilder(
+      column: $table.customIconPath,
+      builder: (column) => ColumnFilters(column));
 }
 
 class $$AccountsTableOrderingComposer
@@ -13699,6 +13835,16 @@ class $$AccountsTableOrderingComposer
 
   ColumnOrderings<bool> get hidden => $composableBuilder(
       column: $table.hidden, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get icon => $composableBuilder(
+      column: $table.icon, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get iconType => $composableBuilder(
+      column: $table.iconType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get customIconPath => $composableBuilder(
+      column: $table.customIconPath,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$AccountsTableAnnotationComposer
@@ -13760,6 +13906,15 @@ class $$AccountsTableAnnotationComposer
 
   GeneratedColumn<bool> get hidden =>
       $composableBuilder(column: $table.hidden, builder: (column) => column);
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
+
+  GeneratedColumn<String> get iconType =>
+      $composableBuilder(column: $table.iconType, builder: (column) => column);
+
+  GeneratedColumn<String> get customIconPath => $composableBuilder(
+      column: $table.customIconPath, builder: (column) => column);
 }
 
 class $$AccountsTableTableManager extends RootTableManager<
@@ -13802,6 +13957,9 @@ class $$AccountsTableTableManager extends RootTableManager<
             Value<String?> note = const Value.absent(),
             Value<String?> syncId = const Value.absent(),
             Value<bool> hidden = const Value.absent(),
+            Value<String?> icon = const Value.absent(),
+            Value<String> iconType = const Value.absent(),
+            Value<String?> customIconPath = const Value.absent(),
           }) =>
               AccountsCompanion(
             id: id,
@@ -13821,6 +13979,9 @@ class $$AccountsTableTableManager extends RootTableManager<
             note: note,
             syncId: syncId,
             hidden: hidden,
+            icon: icon,
+            iconType: iconType,
+            customIconPath: customIconPath,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
@@ -13840,6 +14001,9 @@ class $$AccountsTableTableManager extends RootTableManager<
             Value<String?> note = const Value.absent(),
             Value<String?> syncId = const Value.absent(),
             Value<bool> hidden = const Value.absent(),
+            Value<String?> icon = const Value.absent(),
+            Value<String> iconType = const Value.absent(),
+            Value<String?> customIconPath = const Value.absent(),
           }) =>
               AccountsCompanion.insert(
             id: id,
@@ -13859,6 +14023,9 @@ class $$AccountsTableTableManager extends RootTableManager<
             note: note,
             syncId: syncId,
             hidden: hidden,
+            icon: icon,
+            iconType: iconType,
+            customIconPath: customIconPath,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

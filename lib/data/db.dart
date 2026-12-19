@@ -18,7 +18,7 @@ part 'db.g.dart';
 class Ledgers extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
-  TextColumn get currency => text().withDefault(const Constant('CNY'))();
+  TextColumn get currency => text().withDefault(const Constant('SAR'))();
   TextColumn get type =>
       text().withDefault(const Constant('personal'))(); // personal / shared
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
@@ -46,7 +46,7 @@ class Accounts extends Table {
   TextColumn get name => text()();
   TextColumn get type => text().withDefault(const Constant('cash'))();
   TextColumn get currency =>
-      text().withDefault(const Constant('CNY'))(); // v1.15.0新增：币种
+      text().withDefault(const Constant('SAR'))(); // v1.15.0新增：币种
   RealColumn get initialBalance => real().withDefault(const Constant(0.0))();
   DateTimeColumn get createdAt =>
       dateTime().nullable()(); // v1.15.0: 改为可空，避免迁移问题
@@ -63,6 +63,11 @@ class Accounts extends Table {
   /// 隐藏:true 时该账户不再出现在记账/转账/周期选择器,账户管理页移入「已隐藏」分区。
   /// 仍计入账户余额、净资产、资产构成、净值趋势(.docs/account-archive/01 §二 D1)。
   BoolColumn get hidden => boolean().withDefault(const Constant(false))();
+  // v39: 自定义账户图标支持（default / material / custom）
+  TextColumn get icon => text().nullable()();
+  TextColumn get iconType =>
+      text().withDefault(const Constant('default'))();
+  TextColumn get customIconPath => text().nullable()();
 }
 
 /// 自动汇率本地缓存。日期键 append-only;可随时整表重建 → **不进同步**(README D2)。
@@ -478,7 +483,7 @@ class SharedLedgerAccounts extends Table {
   TextColumn get syncId => text()();
   TextColumn get name => text()();
   TextColumn get accountType => text().withDefault(const Constant('cash'))();
-  TextColumn get currency => text().withDefault(const Constant('CNY'))();
+  TextColumn get currency => text().withDefault(const Constant('SAR'))();
   TextColumn get note => text().nullable()();
   RealColumn get initialBalance => real().nullable()();
   RealColumn get creditLimit => real().nullable()();
@@ -541,7 +546,7 @@ class BeeDatabase extends _$BeeDatabase {
   BeeDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 38;
+  int get schemaVersion => 39;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -1322,6 +1327,23 @@ class BeeDatabase extends _$BeeDatabase {
               'ALTER TABLE recurring_transactions ADD COLUMN tag_sync_ids_json TEXT',
             );
           }
+          if (from < 39) {
+            await _addColumnIfMissing(
+              'accounts',
+              'icon',
+              'ALTER TABLE accounts ADD COLUMN icon TEXT',
+            );
+            await _addColumnIfMissing(
+              'accounts',
+              'icon_type',
+              "ALTER TABLE accounts ADD COLUMN icon_type TEXT NOT NULL DEFAULT 'default'",
+            );
+            await _addColumnIfMissing(
+              'accounts',
+              'custom_icon_path',
+              'ALTER TABLE accounts ADD COLUMN custom_icon_path TEXT',
+            );
+          }
         },
         onCreate: (m) async {
           await m.createAll();
@@ -1435,7 +1457,7 @@ class BeeDatabase extends _$BeeDatabase {
   /// 注意：此方法只应在真正的首次初始化时调用（欢迎页完成时）
   Future<void> ensureSeed({
     AppLocalizations? l10n,
-    String currency = 'CNY',
+    String currency = 'SAR',
     bool useHierarchicalCategories = false,
     bool skipCategories = false,
     bool createDefaultLedger = true,

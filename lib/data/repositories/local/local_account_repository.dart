@@ -88,7 +88,7 @@ class LocalAccountRepository implements AccountRepository {
     required int ledgerId,
     required String name,
     String type = 'cash',
-    String currency = 'CNY',
+    String currency = 'SAR',
     double initialBalance = 0.0,
     double? creditLimit,
     int? billingDay,
@@ -97,6 +97,9 @@ class LocalAccountRepository implements AccountRepository {
     String? cardLastFour,
     String? note,
     String? syncId,
+    String? icon,
+    String iconType = 'default',
+    String? customIconPath,
   }) async {
     // 撞同名抛 DuplicateNameException(name 全局唯一)。静默路径(import /
     // app-link 等)请改用 [upsertAccount]。
@@ -133,6 +136,9 @@ class LocalAccountRepository implements AccountRepository {
         cardLastFour: d.Value(cardLastFour),
         note: d.Value(note),
         syncId: d.Value(syncId ?? _uuid.v4()),
+        icon: d.Value(icon),
+        iconType: d.Value(iconType),
+        customIconPath: d.Value(customIconPath),
       );
 
       final id = await db.into(db.accounts).insert(companion);
@@ -151,7 +157,7 @@ class LocalAccountRepository implements AccountRepository {
     required String name,
     int ledgerId = 0,
     String type = 'cash',
-    String currency = 'CNY',
+    String currency = 'SAR',
     double initialBalance = 0.0,
   }) async {
     final existing = await (db.select(db.accounts)
@@ -184,6 +190,10 @@ class LocalAccountRepository implements AccountRepository {
     String? note,
     bool clearMetadataFields = false,
     bool? hidden,
+    String? icon,
+    String? iconType,
+    String? customIconPath,
+    bool clearIconFields = false,
   }) async {
     await (db.update(db.accounts)..where((a) => a.id.equals(id))).write(
       AccountsCompanion(
@@ -198,6 +208,9 @@ class LocalAccountRepository implements AccountRepository {
         cardLastFour: clearMetadataFields ? const d.Value(null) : (cardLastFour != null ? d.Value(cardLastFour) : const d.Value.absent()),
         note: clearMetadataFields ? const d.Value(null) : (note != null ? d.Value(note) : const d.Value.absent()),
         hidden: hidden == null ? const d.Value.absent() : d.Value(hidden),
+        icon: clearIconFields ? d.Value(icon) : (icon != null ? d.Value(icon) : const d.Value.absent()),
+        iconType: iconType != null ? d.Value(iconType) : (clearIconFields ? const d.Value('default') : const d.Value.absent()),
+        customIconPath: clearIconFields ? d.Value(customIconPath) : (customIconPath != null ? d.Value(customIconPath) : const d.Value.absent()),
       ),
     );
   }

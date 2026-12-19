@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import '../../../../utils/account_type_utils.dart';
+import '../../../../utils/account_icon_utils.dart';
 
 import 'package:beecount_business_ui/transaction_detail.dart';
 import 'package:beecount_ui/beecount_ui.dart';
@@ -214,7 +214,7 @@ class _TransactionDetailControlsState
         value: account == null
             ? value(l.accountNone)
             : Row(mainAxisSize: MainAxisSize.min, children: [
-                AccountTypeIcon(type: account.type, size: 20),
+                AccountDisplayIcon.fromAccount(account, size: 20),
                 const SizedBox(width: 6),
                 Flexible(child: value(account.name)),
               ]),

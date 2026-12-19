@@ -3699,14 +3699,18 @@
   "recalcForeignTxDone": "已重算 {count} 笔外币交易的折算值",
   "@recalcForeignTxDone": {
     "placeholders": {
-      "count": {}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "txCurrencyPickerTitle": "选择币种",
   "recalcSyncCountHint": "将重算并同步 {count} 笔交易",
   "@recalcSyncCountHint": {
     "placeholders": {
-      "count": {}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "exportCsvHeaderCurrency": "币种",

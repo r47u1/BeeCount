@@ -143,7 +143,7 @@ class LocalRepository extends BaseRepository {
       );
 
   @override
-  Future<int> createLedger({required String name, String currency = 'CNY'}) =>
+  Future<int> createLedger({required String name, String currency = 'SAR'}) =>
       _ledgerRepo.createLedger(name: name, currency: currency);
 
   @override
@@ -641,7 +641,7 @@ class LocalRepository extends BaseRepository {
     }
     final ledger = await getLedgerById(ledgerId);
     final base =
-        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'CNY')
+        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'SAR')
             .toUpperCase();
     var cc = currencyCode?.toUpperCase();
     if (cc == null || cc.isEmpty) {
@@ -763,7 +763,7 @@ class LocalRepository extends BaseRepository {
   Future<int> recomputeForeignTxForLedger(int ledgerId) async {
     final ledger = await getLedgerById(ledgerId);
     final base =
-        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'CNY')
+        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'SAR')
             .toUpperCase();
     return _recalcNativeAmounts(ledgerId, base, onlyUnconverted: true);
   }
@@ -772,7 +772,7 @@ class LocalRepository extends BaseRepository {
   Future<int> countUnconvertedForeignTx(int ledgerId) async {
     final ledger = await getLedgerById(ledgerId);
     final base =
-        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'CNY')
+        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'SAR')
             .toUpperCase();
     // currency_code IS NULL 的行(绕过 repo 的历史写入)LEFT JOIN 账户币种兜底
     final row = await db.customSelect(
@@ -791,7 +791,7 @@ class LocalRepository extends BaseRepository {
   Future<int> countForeignCurrencyTx(int ledgerId) async {
     final ledger = await getLedgerById(ledgerId);
     final base =
-        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'CNY')
+        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'SAR')
             .toUpperCase();
     final row = await db.customSelect(
       'SELECT COUNT(*) AS cnt FROM transactions t '
@@ -1171,7 +1171,7 @@ class LocalRepository extends BaseRepository {
   Future<Set<String>> getLedgerForeignCurrencies(int ledgerId) async {
     final ledger = await getLedgerById(ledgerId);
     final base =
-        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'CNY')
+        ((ledger?.currency.isNotEmpty ?? false) ? ledger!.currency : 'SAR')
             .toUpperCase();
     final rows = await db.customSelect(
       'SELECT DISTINCT UPPER(COALESCE(t.currency_code, a.currency, ?2)) AS cc '
@@ -1898,7 +1898,7 @@ class LocalRepository extends BaseRepository {
     required int ledgerId,
     required String name,
     String type = 'cash',
-    String currency = 'CNY',
+    String currency = 'SAR',
     double initialBalance = 0.0,
     double? creditLimit,
     int? billingDay,
@@ -1907,6 +1907,9 @@ class LocalRepository extends BaseRepository {
     String? cardLastFour,
     String? note,
     String? syncId,
+    String? icon,
+    String iconType = 'default',
+    String? customIconPath,
   }) async {
     final id = await _accountRepo.createAccount(
       ledgerId: ledgerId,
@@ -1921,6 +1924,9 @@ class LocalRepository extends BaseRepository {
       cardLastFour: cardLastFour,
       note: note,
       syncId: syncId,
+      icon: icon,
+      iconType: iconType,
+      customIconPath: customIconPath,
     );
     if (changeTracker != null) {
       final account = await _accountRepo.getAccount(id);
@@ -1941,7 +1947,7 @@ class LocalRepository extends BaseRepository {
     required String name,
     int ledgerId = 0,
     String type = 'cash',
-    String currency = 'CNY',
+    String currency = 'SAR',
     double initialBalance = 0.0,
   }) async {
     // 委托底层 upsert(同名复用)。新建分支会自动记 sync change(走 createAccount
@@ -1974,6 +1980,10 @@ class LocalRepository extends BaseRepository {
     String? note,
     bool clearMetadataFields = false,
     bool? hidden,
+    String? icon,
+    String? iconType,
+    String? customIconPath,
+    bool clearIconFields = false,
   }) async {
     final account =
         changeTracker != null ? await _accountRepo.getAccount(id) : null;
@@ -1992,6 +2002,10 @@ class LocalRepository extends BaseRepository {
       note: note,
       clearMetadataFields: clearMetadataFields,
       hidden: hidden,
+      icon: icon,
+      iconType: iconType,
+      customIconPath: customIconPath,
+      clearIconFields: clearIconFields,
     );
     if (account?.syncId != null) {
       await changeTracker!.recordUserGlobalChange(

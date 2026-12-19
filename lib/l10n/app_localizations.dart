@@ -1340,7 +1340,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Batch Operations ({selected}/{total})'**
-  String searchBatchModeWithCount(Object selected, Object total);
+  String searchBatchModeWithCount(int selected, int total);
 
   /// No description provided for @searchExitBatchMode.
   ///
@@ -1364,7 +1364,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} selected'**
-  String searchSelectedCount(Object count);
+  String searchSelectedCount(int count);
 
   /// No description provided for @searchBatchSetNote.
   ///
@@ -1400,7 +1400,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Set the same note for the selected {count} transactions'**
-  String searchBatchSetNoteMessage(Object count);
+  String searchBatchSetNoteMessage(int count);
 
   /// No description provided for @searchBatchSetNoteHint.
   ///
@@ -1418,31 +1418,31 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Delete failed: {error}'**
-  String searchBatchDeleteFailed(Object error);
+  String searchBatchDeleteFailed(String error);
 
   /// No description provided for @searchBatchSetNoteSuccess.
   ///
   /// In en, this message translates to:
   /// **'Successfully set note for {count} transactions'**
-  String searchBatchSetNoteSuccess(Object count);
+  String searchBatchSetNoteSuccess(int count);
 
   /// No description provided for @searchBatchSetNoteFailed.
   ///
   /// In en, this message translates to:
   /// **'Set note failed: {error}'**
-  String searchBatchSetNoteFailed(Object error);
+  String searchBatchSetNoteFailed(String error);
 
   /// No description provided for @searchBatchChangeCategorySuccess.
   ///
   /// In en, this message translates to:
   /// **'Successfully changed category for {count} transactions'**
-  String searchBatchChangeCategorySuccess(Object count);
+  String searchBatchChangeCategorySuccess(int count);
 
   /// No description provided for @searchBatchChangeCategoryFailed.
   ///
   /// In en, this message translates to:
   /// **'Change category failed: {error}'**
-  String searchBatchChangeCategoryFailed(Object error);
+  String searchBatchChangeCategoryFailed(String error);
 
   /// No description provided for @searchResultsCount.
   ///
@@ -1706,7 +1706,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Are you sure to clear all transactions in ledger \"{name}\"? This action cannot be undone.\\nThe ledger will be kept, only transaction data will be deleted.'**
-  String ledgersClearMessage(Object name);
+  String ledgersClearMessage(String name);
 
   /// No description provided for @ledgerDefaultName.
   ///
@@ -1778,7 +1778,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Are you sure to delete local ledger \"{name}\"?\\nCloud backup will be kept and you can restore it anytime.'**
-  String ledgersDeleteLocalMessage(Object name);
+  String ledgersDeleteLocalMessage(String name);
 
   /// No description provided for @ledgersDeleteLocalSuccess.
   ///
@@ -4364,7 +4364,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Saved to {path}'**
-  String categoryShareSuccess(Object path);
+  String categoryShareSuccess(String path);
 
   /// No description provided for @categoryShareSubject.
   ///

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../data/db.dart' as db;
 import '../../../../l10n/app_localizations.dart';
 import '../../../../providers.dart';
+import '../../../../utils/account_icon_utils.dart';
 import '../../../../utils/account_type_utils.dart';
 import '../../../../utils/credit_card_amounts.dart';
 import '../../../../utils/currencies.dart';
@@ -135,7 +136,7 @@ class AccountDetailSummary extends ConsumerWidget {
                       title: account.name,
                       caption:
                           '${getAccountTypeLabel(context, account.type)} · ${account.currency}',
-                      icon: AccountTypeIcon(type: account.type, size: 32),
+                      icon: AccountDisplayIcon.fromAccount(account, size: 32),
                       balanceLabel: label,
                       currency: account.currency,
                       prefix: hidden ? '' : symbol,

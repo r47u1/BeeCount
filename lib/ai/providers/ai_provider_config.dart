@@ -44,7 +44,7 @@ class AIServiceProviderConfig {
   /// 智谱GLM 默认配置
   static AIServiceProviderConfig get zhipuDefault => AIServiceProviderConfig(
         id: 'zhipu_glm',
-        name: '智谱GLM',
+        name: 'Zhipu GLM',
         isBuiltIn: true,
         baseUrl: 'https://open.bigmodel.cn/api/paas/v4',
         textModel: 'glm-4-flash',

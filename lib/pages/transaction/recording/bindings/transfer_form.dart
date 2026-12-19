@@ -10,7 +10,7 @@ import 'transfer_inline_accounts.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/account_edit_page.dart';
 import 'amount_editor_sheet.dart';
-import '../../../../utils/account_type_utils.dart';
+import '../../../../utils/account_icon_utils.dart';
 
 /// Account selection and the existing recording editor share one page. New
 /// transfers require a same-currency pair, independent of the ledger currency.
@@ -146,7 +146,7 @@ class TransferFormState extends ConsumerState<TransferForm> {
                           currency: item.currency,
                           balance: '',
                           detail: item.hidden ? l.accountHiddenTag : null,
-                          icon: AccountTypeIcon(type: item.type, size: 24)))
+                          icon: AccountDisplayIcon.fromAccount(item, size: 24)))
                       .toList(),
                   selected: '${isFrom ? _fromAccountId : _toAccountId}',
                   searchLabel: l.transferSelectAccount,
@@ -213,10 +213,10 @@ class TransferFormState extends ConsumerState<TransferForm> {
                           : to?.currency,
                       fromIcon: from == null
                           ? null
-                          : AccountTypeIcon(type: from.type, size: 24),
+                          : AccountDisplayIcon.fromAccount(from, size: 24),
                       toIcon: to == null
                           ? null
-                          : AccountTypeIcon(type: to.type, size: 24),
+                          : AccountDisplayIcon.fromAccount(to, size: 24),
                       onFrom: () => select(true),
                       onTo: () => select(false)),
                   if (!hasEligiblePair)

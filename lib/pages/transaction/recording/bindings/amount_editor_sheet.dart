@@ -24,7 +24,7 @@ import '../../../../services/attachment_service.dart';
 import '../../../../providers.dart';
 import '../../../../utils/ui_scale_extensions.dart';
 import '../../../../utils/currencies.dart';
-import '../../../../utils/account_type_utils.dart';
+import '../../../../utils/account_icon_utils.dart';
 import '../../../../data/repositories/local/local_repository.dart';
 import '../../../../utils/shared_ledger_picker_filter.dart';
 import '../../../tag/widgets/tag_selector.dart';
@@ -1267,7 +1267,7 @@ class AmountEditorSheetState extends ConsumerState<AmountEditorSheet> {
                   fontSize: narrow ? 11 : 12,
                   icon: account == null
                       ? null
-                      : AccountTypeIcon(type: account.type, size: 18))
+                      : AccountDisplayIcon.fromAccount(account, size: 18))
               : null,
           date: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: narrow ? 83 : 115),

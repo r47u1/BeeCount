@@ -1,5 +1,5 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -683,7 +683,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchBatchMode => 'Batch Operations';
 
   @override
-  String searchBatchModeWithCount(Object selected, Object total) {
+  String searchBatchModeWithCount(int selected, int total) {
     return 'Batch Operations ($selected/$total)';
   }
 
@@ -697,7 +697,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchDeselectAll => 'Deselect All';
 
   @override
-  String searchSelectedCount(Object count) {
+  String searchSelectedCount(int count) {
     return '$count selected';
   }
 
@@ -719,7 +719,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchBatchSetNoteTitle => 'Batch Set Note';
 
   @override
-  String searchBatchSetNoteMessage(Object count) {
+  String searchBatchSetNoteMessage(int count) {
     return 'Set the same note for the selected $count transactions';
   }
 
@@ -732,27 +732,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String searchBatchDeleteFailed(Object error) {
+  String searchBatchDeleteFailed(String error) {
     return 'Delete failed: $error';
   }
 
   @override
-  String searchBatchSetNoteSuccess(Object count) {
+  String searchBatchSetNoteSuccess(int count) {
     return 'Successfully set note for $count transactions';
   }
 
   @override
-  String searchBatchSetNoteFailed(Object error) {
+  String searchBatchSetNoteFailed(String error) {
     return 'Set note failed: $error';
   }
 
   @override
-  String searchBatchChangeCategorySuccess(Object count) {
+  String searchBatchChangeCategorySuccess(int count) {
     return 'Successfully changed category for $count transactions';
   }
 
   @override
-  String searchBatchChangeCategoryFailed(Object error) {
+  String searchBatchChangeCategoryFailed(String error) {
     return 'Change category failed: $error';
   }
 
@@ -890,7 +890,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ledgersClear => 'Clear Ledger';
 
   @override
-  String ledgersClearMessage(Object name) {
+  String ledgersClearMessage(String name) {
     return 'Are you sure to clear all transactions in ledger \"$name\"? This action cannot be undone.\\nThe ledger will be kept, only transaction data will be deleted.';
   }
 
@@ -928,7 +928,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ledgersDeleteLocalTitle => 'Delete Local Ledger';
 
   @override
-  String ledgersDeleteLocalMessage(Object name) {
+  String ledgersDeleteLocalMessage(String name) {
     return 'Are you sure to delete local ledger \"$name\"?\\nCloud backup will be kept and you can restore it anytime.';
   }
 
@@ -2311,7 +2311,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryShareScopeAll => 'All categories';
 
   @override
-  String categoryShareSuccess(Object path) {
+  String categoryShareSuccess(String path) {
     return 'Saved to $path';
   }
 

@@ -10,6 +10,10 @@ mixin _AccountEditActions on ConsumerState<AccountEditPage> {
   late final TextEditingController _noteController;
   late String _selectedType;
   late String _selectedCurrency;
+  String _iconType = 'default';
+  String? _iconKey;
+  String? _customIconPath;
+  File? _pickedIconFile;
   int? _billingDay;
   int? _paymentDueDay;
   CreditBillingDayRule _billingDayRule = CreditBillingDayRule.nextCycle;
@@ -51,7 +55,10 @@ mixin _AccountEditActions on ConsumerState<AccountEditPage> {
         TextEditingController(text: widget.account?.cardLastFour ?? '');
     _noteController = TextEditingController(text: widget.account?.note ?? '');
     _selectedType = widget.account?.type ?? 'cash';
-    _selectedCurrency = widget.account?.currency ?? 'CNY';
+    _selectedCurrency = widget.account?.currency ?? 'SAR';
+    _iconType = widget.account?.iconType ?? 'default';
+    _iconKey = widget.account?.icon;
+    _customIconPath = widget.account?.customIconPath;
     _billingDay = widget.account?.billingDay;
     _paymentDueDay = widget.account?.paymentDueDay;
     _typeTab = isValuationOnlyType(_selectedType) ? 1 : 0;
@@ -245,6 +252,26 @@ mixin _AccountEditActions on ConsumerState<AccountEditPage> {
     }
   }
 
+  Future<void> _pickAccountIcon() async {
+    final selection = await showAccountIconPickerSheet(
+      context,
+      accountType: _selectedType,
+      currentIconType: _iconType,
+      currentIcon: _iconKey,
+      currentCustomIconPath: _customIconPath,
+      currentPreviewFile: _pickedIconFile,
+    );
+    if (selection == null || !mounted) return;
+    setState(() {
+      _iconType = selection.iconType;
+      _iconKey = selection.icon;
+      _pickedIconFile = selection.pickedImageFile;
+      if (selection.iconType != 'custom') {
+        _customIconPath = null;
+      }
+    });
+  }
+
   /// 切换账户类型：复用旧逻辑——离开信用卡/银行卡时清空对应字段。
   void _selectType(String type) {
     setState(() {
@@ -390,6 +417,13 @@ mixin _AccountEditActions on ConsumerState<AccountEditPage> {
             isBankOrCredit ? _cardLastFourController.text.trim() : null;
         final noteText = _noteController.text.trim();
 
+        String? customIconPathToSave =
+            _iconType == 'custom' ? _customIconPath : null;
+        if (_iconType == 'custom' && _pickedIconFile != null) {
+          customIconPathToSave = await CustomIconService()
+              .saveCustomIcon(_pickedIconFile!, widget.account!.id);
+        }
+
         Future<void> persist() async {
           await repo.updateAccount(
             widget.account!.id,
@@ -404,6 +438,10 @@ mixin _AccountEditActions on ConsumerState<AccountEditPage> {
             bankName: bankName ?? '',
             cardLastFour: cardLastFour ?? '',
             note: noteText,
+            icon: _iconType == 'material' ? _iconKey : null,
+            iconType: _iconType,
+            customIconPath: customIconPathToSave,
+            clearIconFields: true,
           );
 
           if (balanceNeedsUpdate) {
@@ -485,7 +523,20 @@ mixin _AccountEditActions on ConsumerState<AccountEditPage> {
               ? cardLastFourText
               : null,
           note: noteText.isNotEmpty ? noteText : null,
+          icon: _iconType == 'material' ? _iconKey : null,
+          iconType: _iconType == 'material' ? 'material' : 'default',
         );
+
+        if (_iconType == 'custom' && _pickedIconFile != null) {
+          final savedIconPath =
+              await CustomIconService().saveCustomIcon(_pickedIconFile!, id);
+          await repo.updateAccount(
+            id,
+            iconType: 'custom',
+            customIconPath: savedIconPath,
+            clearIconFields: true,
+          );
+        }
 
         // 保存还款提醒与账单日归属设置；若并发后台同步已在落盘前冻结/推送
         // create change，补记一次 account update change 保证最新归属偏好上传。

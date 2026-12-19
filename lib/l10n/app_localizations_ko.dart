@@ -1,5 +1,5 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -683,7 +683,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get searchBatchMode => '일괄 작업';
 
   @override
-  String searchBatchModeWithCount(Object selected, Object total) {
+  String searchBatchModeWithCount(int selected, int total) {
     return '일괄 작업 ($selected/$total)';
   }
 
@@ -697,7 +697,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get searchDeselectAll => '전체 선택 해제';
 
   @override
-  String searchSelectedCount(Object count) {
+  String searchSelectedCount(int count) {
     return '$count개 선택됨';
   }
 
@@ -719,7 +719,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get searchBatchSetNoteTitle => '메모 일괄 설정';
 
   @override
-  String searchBatchSetNoteMessage(Object count) {
+  String searchBatchSetNoteMessage(int count) {
     return '선택한 $count건의 거래에 동일한 메모를 설정합니다';
   }
 
@@ -732,27 +732,27 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String searchBatchDeleteFailed(Object error) {
+  String searchBatchDeleteFailed(String error) {
     return '삭제 실패: $error';
   }
 
   @override
-  String searchBatchSetNoteSuccess(Object count) {
+  String searchBatchSetNoteSuccess(int count) {
     return '$count건의 거래에 메모를 설정했습니다';
   }
 
   @override
-  String searchBatchSetNoteFailed(Object error) {
+  String searchBatchSetNoteFailed(String error) {
     return '메모 설정 실패: $error';
   }
 
   @override
-  String searchBatchChangeCategorySuccess(Object count) {
+  String searchBatchChangeCategorySuccess(int count) {
     return '$count건의 거래 카테고리를 변경했습니다';
   }
 
   @override
-  String searchBatchChangeCategoryFailed(Object error) {
+  String searchBatchChangeCategoryFailed(String error) {
     return '카테고리 변경 실패: $error';
   }
 
@@ -890,7 +890,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ledgersClear => '가계부 비우기';
 
   @override
-  String ledgersClearMessage(Object name) {
+  String ledgersClearMessage(String name) {
     return '가계부 \"$name\"의 모든 거래를 비우시겠습니까? 이 작업은 되돌릴 수 없습니다.\\n가계부 자체는 유지되며 거래 데이터만 삭제됩니다.';
   }
 
@@ -928,7 +928,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ledgersDeleteLocalTitle => '로컬 가계부 삭제';
 
   @override
-  String ledgersDeleteLocalMessage(Object name) {
+  String ledgersDeleteLocalMessage(String name) {
     return '로컬 가계부 \"$name\"를 삭제하시겠습니까?\\n클라우드 백업은 유지되며 언제든지 복원할 수 있습니다.';
   }
 
@@ -2311,7 +2311,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get categoryShareScopeAll => '전체 카테고리';
 
   @override
-  String categoryShareSuccess(Object path) {
+  String categoryShareSuccess(String path) {
     return '$path에 저장되었습니다';
   }
 

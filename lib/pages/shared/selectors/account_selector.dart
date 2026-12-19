@@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
 import '../../../data/db.dart';
 import '../../../data/repositories/local/local_repository.dart';
 import '../../../utils/lru_cache.dart';
+import '../../../utils/account_icon_utils.dart';
 import '../../../utils/account_type_utils.dart';
 import '../../../utils/shared_ledger_picker_filter.dart';
 import '../../../providers.dart';
@@ -227,7 +228,7 @@ class _AccountSelectorState extends ConsumerState<AccountSelector> {
                   detail: a.hidden
                       ? l10n.accountHiddenTag
                       : getAccountTypeLabel(context, a.type),
-                  icon: AccountTypeIcon(type: a.type, size: 24)))
+                  icon: AccountDisplayIcon.fromAccount(a, size: 24)))
               .toList(),
           currency: widget.filterCurrency ?? '',
           // All filtering and historical pinning has already happened above.
@@ -245,7 +246,7 @@ class _AccountSelectorState extends ConsumerState<AccountSelector> {
               id: '${a.id}',
               label: a.name,
               hidden: a.hidden,
-              icon: AccountTypeIcon(type: a.type, size: 18)))
+              icon: AccountDisplayIcon.fromAccount(a, size: 18)))
           .toList(),
       selected: widget.selectedAccountId?.toString(),
       unsetLabel: l10n.accountNone,

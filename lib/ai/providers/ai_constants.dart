@@ -60,23 +60,23 @@ class AIConstants {
 
   /// 获取模型显示名称
   static String getModelDisplayName(String modelId, {String? fastLabel, String? accurateLabel}) {
-    final fast = fastLabel ?? '快速';
-    final accurate = accurateLabel ?? '精准';
+    final fast = fastLabel ?? 'Fast';
+    final accurate = accurateLabel ?? 'Accurate';
 
     switch (modelId) {
       // 文本模型
       case 'glm-4-flash':
-        return 'GLM-4-Flash（$fast）';
+        return 'GLM-4-Flash ($fast)';
       case 'glm-4.6':
-        return 'GLM-4.6（$accurate）';
+        return 'GLM-4.6 ($accurate)';
       // 视觉模型
       case 'glm-4v-flash':
-        return 'GLM-4V-Flash（$fast）';
+        return 'GLM-4V-Flash ($fast)';
       case 'glm-4.6v':
-        return 'GLM-4.6V（$accurate）';
+        return 'GLM-4.6V ($accurate)';
       // 语音模型
       case 'glm-4-voice':
-        return 'GLM-4-Voice（语音）';
+        return 'GLM-4-Voice (Voice)';
       default:
         return modelId;
     }

@@ -14,6 +14,7 @@ import '../../../../data/db.dart' as db;
 import '../../../../l10n/app_localizations.dart';
 import '../../../../styles/tokens.dart';
 import '../../../../utils/ui_scale_extensions.dart';
+import '../../../../utils/account_icon_utils.dart';
 import '../../../../utils/account_type_utils.dart';
 import '../../../../utils/credit_card_amounts.dart';
 import '../../../../utils/currencies.dart';
@@ -434,7 +435,7 @@ class AccountCardBinding extends ConsumerWidget {
                       color: typeColor.withValues(alpha: .1),
                       borderRadius: BorderRadius.circular(13)),
                   child: Center(
-                      child: AccountTypeIcon(type: account.type, size: 23))),
+                      child: AccountDisplayIcon.fromAccount(account, size: 23))),
               onTap: onTap,
               menuLabel: l10n.commonMore,
               hidden: hidden,
@@ -584,7 +585,7 @@ class AccountCardBinding extends ConsumerWidget {
         subtitle: metadata,
         amount: balance == null ? '—' : amount(balance),
         hidden: hidden,
-        icon: AccountTypeIcon(type: account.type, size: 19),
+        icon: AccountDisplayIcon.fromAccount(account, size: 19),
         onTap: onTap,
         onEdit: onEdit,
         badge: badge,

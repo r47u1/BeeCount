@@ -1,5 +1,5 @@
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -683,7 +683,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searchBatchMode => '批量操作';
 
   @override
-  String searchBatchModeWithCount(Object selected, Object total) {
+  String searchBatchModeWithCount(int selected, int total) {
     return '批量操作 ($selected/$total)';
   }
 
@@ -697,7 +697,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searchDeselectAll => '取消全选';
 
   @override
-  String searchSelectedCount(Object count) {
+  String searchSelectedCount(int count) {
     return '已选择 $count 项';
   }
 
@@ -719,7 +719,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searchBatchSetNoteTitle => '批量设置备注';
 
   @override
-  String searchBatchSetNoteMessage(Object count) {
+  String searchBatchSetNoteMessage(int count) {
     return '将为选中的 $count 笔记账设置相同的备注';
   }
 
@@ -732,27 +732,27 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String searchBatchDeleteFailed(Object error) {
+  String searchBatchDeleteFailed(String error) {
     return '删除失败: $error';
   }
 
   @override
-  String searchBatchSetNoteSuccess(Object count) {
+  String searchBatchSetNoteSuccess(int count) {
     return '成功为 $count 笔记账设置备注';
   }
 
   @override
-  String searchBatchSetNoteFailed(Object error) {
+  String searchBatchSetNoteFailed(String error) {
     return '设置备注失败: $error';
   }
 
   @override
-  String searchBatchChangeCategorySuccess(Object count) {
+  String searchBatchChangeCategorySuccess(int count) {
     return '成功为 $count 笔记账调整分类';
   }
 
   @override
-  String searchBatchChangeCategoryFailed(Object error) {
+  String searchBatchChangeCategoryFailed(String error) {
     return '调整分类失败: $error';
   }
 
@@ -890,7 +890,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgersClear => '清空账本';
 
   @override
-  String ledgersClearMessage(Object name) {
+  String ledgersClearMessage(String name) {
     return '确定要清空账本\"$name\"的所有账单吗？此操作不可恢复。\\n账本本身会保留，仅删除账单数据。';
   }
 
@@ -928,7 +928,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgersDeleteLocalTitle => '删除本地账本';
 
   @override
-  String ledgersDeleteLocalMessage(Object name) {
+  String ledgersDeleteLocalMessage(String name) {
     return '确定要删除本地账本\"$name\"吗？\\n云端备份会保留，您可以随时恢复。';
   }
 
@@ -2311,7 +2311,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoryShareScopeAll => '全部分类';
 
   @override
-  String categoryShareSuccess(Object path) {
+  String categoryShareSuccess(String path) {
     return '已保存到 $path';
   }
 
@@ -11740,7 +11740,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get searchBatchMode => '批次操作';
 
   @override
-  String searchBatchModeWithCount(Object selected, Object total) {
+  String searchBatchModeWithCount(int selected, int total) {
     return '批次操作 ($selected/$total)';
   }
 
@@ -11754,7 +11754,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get searchDeselectAll => '取消全選';
 
   @override
-  String searchSelectedCount(Object count) {
+  String searchSelectedCount(int count) {
     return '已選擇 $count 項';
   }
 
@@ -11776,7 +11776,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get searchBatchSetNoteTitle => '批次設定備註';
 
   @override
-  String searchBatchSetNoteMessage(Object count) {
+  String searchBatchSetNoteMessage(int count) {
     return '將為選中的 $count 筆記帳設定相同的備註';
   }
 
@@ -11789,27 +11789,27 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String searchBatchDeleteFailed(Object error) {
+  String searchBatchDeleteFailed(String error) {
     return '刪除失敗: $error';
   }
 
   @override
-  String searchBatchSetNoteSuccess(Object count) {
+  String searchBatchSetNoteSuccess(int count) {
     return '成功為 $count 筆記帳設定備註';
   }
 
   @override
-  String searchBatchSetNoteFailed(Object error) {
+  String searchBatchSetNoteFailed(String error) {
     return '設定備註失敗: $error';
   }
 
   @override
-  String searchBatchChangeCategorySuccess(Object count) {
+  String searchBatchChangeCategorySuccess(int count) {
     return '成功為 $count 筆記帳調整分類';
   }
 
   @override
-  String searchBatchChangeCategoryFailed(Object error) {
+  String searchBatchChangeCategoryFailed(String error) {
     return '調整分類失敗: $error';
   }
 
@@ -11947,7 +11947,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get ledgersClear => '清空當前帳本';
 
   @override
-  String ledgersClearMessage(Object name) {
+  String ledgersClearMessage(String name) {
     return '確定要清空帳本「$name」的所有帳單嗎？此操作不可復原。\n帳本本身會保留，僅刪除帳單資料。';
   }
 
@@ -11985,7 +11985,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get ledgersDeleteLocalTitle => '刪除本地帳本';
 
   @override
-  String ledgersDeleteLocalMessage(Object name) {
+  String ledgersDeleteLocalMessage(String name) {
     return '確定要刪除本地帳本「$name」嗎？\n雲端備份會保留，您可以隨時恢復。';
   }
 
@@ -13368,7 +13368,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get categoryShareScopeAll => '全部分類';
 
   @override
-  String categoryShareSuccess(Object path) {
+  String categoryShareSuccess(String path) {
     return '已儲存到 $path';
   }
 

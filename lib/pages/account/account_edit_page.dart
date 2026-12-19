@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:beecount_ui/beecount_ui.dart';
 import 'package:beecount_business_ui/beecount_business_ui.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import '../../data/db.dart' as db;
 import '../../data/repositories/local/local_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/billing/post_processor.dart';
+import '../../services/custom_icon_service.dart';
+import '../../utils/account_icon_utils.dart';
 import '../../utils/currencies.dart';
 import '../../styles/tokens.dart';
 import '../../utils/account_type_utils.dart';
@@ -39,8 +42,6 @@ class _AccountEditPageState extends ConsumerState<AccountEditPage>
     'cash',
     'bank_card',
     'credit_card',
-    'alipay',
-    'wechat',
     'other',
   ];
 
@@ -50,7 +51,6 @@ class _AccountEditPageState extends ConsumerState<AccountEditPage>
     'vehicle',
     'investment',
     'insurance',
-    'social_fund',
     'loan',
   ];
 
@@ -125,6 +125,24 @@ class _AccountEditPageState extends ConsumerState<AccountEditPage>
                                   validator: (v) => v?.trim().isNotEmpty == true
                                       ? null
                                       : l.accountNameRequired),
+                              const SizedBox(height: 10),
+                              BeeMenuRow(
+                                  key: const ValueKey('account-icon'),
+                                  title: 'Icon',
+                                  subtitle: _iconType == 'custom'
+                                      ? 'Custom image'
+                                      : _iconType == 'material'
+                                          ? 'Built-in icon'
+                                          : 'Default',
+                                  leading: AccountDisplayIcon(
+                                    type: _selectedType,
+                                    icon: _iconKey,
+                                    iconType: _iconType,
+                                    customIconPath: _customIconPath,
+                                    previewFile: _pickedIconFile,
+                                    size: 24,
+                                  ),
+                                  onTap: _pickAccountIcon),
                               const SizedBox(height: 10),
                               BeeMenuRow(
                                   key: const ValueKey('account-currency'),
