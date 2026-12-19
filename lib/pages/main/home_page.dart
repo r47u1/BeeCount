@@ -17,7 +17,6 @@ import 'home/widgets/home_header.dart';
 import '../shared/pickers/wheel_date_picker.dart';
 import 'home/bindings/transaction_list.dart';
 import '../transaction/search_page.dart';
-import '../ai/ai_chat_page.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/month_range.dart';
 import '../../services/export/share_poster_service.dart';
@@ -66,13 +65,6 @@ class _HomePageState extends ConsumerState<HomePage> {
       // remount must read fresh data instead of replaying these startup rows.
       _startupPreview = null;
     });
-  }
-
-  void _openAIChat() {
-    _transactionListKey.currentState?.switchToStreamMode();
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const AIChatPage()),
-    );
   }
 
   @override
@@ -272,7 +264,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         header: HomeHeaderBinding(
             jumping: _isJumping,
             onMonth: _handleDateSelection,
-            onAI: _openAIChat,
+            onAI: () {},
             onSearch: _openJournalSearch,
             onTool: _openHomeTool,
             onLedger: () {

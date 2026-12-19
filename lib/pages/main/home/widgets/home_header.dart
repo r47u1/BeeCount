@@ -114,22 +114,6 @@ class HomeHeaderBinding extends ConsumerWidget {
             onMonthTap: onMonth,
             onLedgerTap: onLedger,
             actions: [
-              if (ai)
-                Tooltip(
-                    message: l.aiChatTitle,
-                    child: TextButton.icon(
-                        onPressed: onAI,
-                        style: TextButton.styleFrom(
-                            minimumSize: const Size(40, 44),
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            foregroundColor: Color.lerp(
-                                Theme.of(context).colorScheme.primary,
-                                Theme.of(context).colorScheme.onSurface,
-                                .4)),
-                        icon: const BeeLineIcon('Sparkles', size: 18),
-                        label: const Text('AI',
-                            style: TextStyle(
-                                fontSize: 13, fontWeight: FontWeight.w600)))),
               BeeIconButton(
                   label: l.homeSearch,
                   icon: const BeeLineIcon('Search', size: 21),
