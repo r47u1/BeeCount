@@ -1,12 +1,14 @@
+import 'dart:io' show File;
 import 'package:flutter/material.dart';
 import '../../../shared/appearance/bindings/page_skin_composition.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../providers/avatar_providers.dart';
 import '../../../../providers/budget_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:beecount_business_ui/beecount_business_ui.dart';
 import '../../../../providers.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../shared/branding/bee_artwork.dart';
+import '../../mine/widgets/mine_avatar.dart';
 import '../../../../utils/format_money.dart';
 import 'home_budget_summary.dart';
 import 'home_budget_indicator.dart';
@@ -53,7 +55,33 @@ class HomeOverview extends ConsumerWidget {
     final (income, expense) =
         ref.watch(lastMonthlyTotalsProvider(params)) ?? (0.0, 0.0);
     final hidden = ref.watch(hideAmountsProvider);
-    final currency = ledger?.currency ?? 'CNY';
+    final currency = ledger?.currency ?? 'SAR';
+    final displayName = ref.watch(displayNameProvider).trim();
+    final avatarPath = ref.watch(avatarPathProvider).valueOrNull;
+    final hour = DateTime.now().hour;
+    final greeting = hour < 12
+        ? 'Good morning'
+        : hour < 18
+            ? 'Good afternoon'
+            : 'Good evening';
+    final headerTitle = displayName.isEmpty
+        ? greeting
+        : '$greeting, $displayName';
+    final avatarWidget = ClipOval(
+      child: SizedBox(
+        width: 40,
+        height: 40,
+        child: avatarPath == null
+            ? const MineDefaultAvatar()
+            : Image.file(
+                File(avatarPath),
+                key: ValueKey(avatarPath),
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                errorBuilder: (_, __, ___) => const MineDefaultAvatar(),
+              ),
+      ),
+    );
     final compact = ref.watch(compactAmountProvider);
     String amount(double value) => compact
         ? formatDisplayAmount(value,
@@ -67,17 +95,66 @@ class HomeOverview extends ConsumerWidget {
       V4HomeSkinHeader(
           child: SizedBox(
               height: 64,
-              child: BeeHomeIdentity(
-                  name: l10n.homeAppTitle,
-                  pageTitle: l10n.tabHome,
-                  ledger: ledger == null
-                      ? l10n.ledgersNew
-                      : translateLedgerName(context, ledger.name),
-                  logo: BeeIcon(
-                      size: 28, color: Theme.of(context).colorScheme.primary),
-                  onLedgerTap: onLedgerTap,
-                  actions: actions,
-                  showBrand: ref.watch(homeBrandVisibleProvider)))),
+              child: Row(
+                children: [
+                  avatarWidget,
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          headerTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                height: 1.15,
+                              ),
+                        ),
+                        const SizedBox(height: 3),
+                        InkWell(
+                          onTap: onLedgerTap,
+                          borderRadius: BorderRadius.circular(8),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  ledger == null
+                                      ? l10n.ledgersNew
+                                      : translateLedgerName(
+                                          context, ledger.name),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        color: Theme.of(context).hintColor,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                ),
+                              ),
+                              const SizedBox(width: 2),
+                              Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                size: 16,
+                                color: Theme.of(context).hintColor,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  ...actions,
+                ],
+              ))),
       const SizedBox(height: 5),
       BeeSummaryCard(
         style: style,
