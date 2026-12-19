@@ -539,13 +539,8 @@ class _BeeAppState extends ConsumerState<BeeApp>
     final nav = Navigator.of(context, rootNavigator: true);
     switch (action) {
       case AppLinkAction.voice:
-        VoiceBillingHelper.startVoiceBilling(context, ref);
-        break;
       case AppLinkAction.image:
-        ImageBillingHelper.pickImageForBilling(context, ref);
-        break;
       case AppLinkAction.camera:
-        ImageBillingHelper.openCameraForBilling(context, ref);
         break;
       case AppLinkAction.aiChat:
         nav.push(MaterialPageRoute(builder: (_) => const AIChatPage()));
@@ -863,9 +858,9 @@ class _BeeAppState extends ConsumerState<BeeApp>
               ),
             );
           },
-          onCenterLongPressStart: _onLongPressStart,
-          onCenterLongPressMoveUpdate: _onLongPressMoveUpdate,
-          onCenterLongPressEnd: _onLongPressEnd,
+          onCenterLongPressStart: null,
+          onCenterLongPressMoveUpdate: null,
+          onCenterLongPressEnd: null,
         ),
         // Scaffold 随导航栏实际高度摆放按钮，避免遮挡「我的」。
         floatingActionButton: kDebugMode &&

@@ -17,7 +17,6 @@ import 'bindings/execution_depth_preview.dart';
 import 'bindings/ai_prompt_preview.dart';
 import 'bindings/ai_provider_preview.dart';
 import 'bindings/ai_settings_preview.dart';
-import 'bindings/smart_billing_preview.dart';
 import 'bindings/analytics_preview.dart';
 import 'bindings/calendar_preview.dart';
 import 'bindings/budget_editor_preview.dart';
@@ -175,8 +174,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                                     aiSettingsData: widget.enableLiveData
                                         ? const LiveAISettingsPreview()
                                         : null,
-                                    smartBillingData:
-                                        widget.enableLiveData ? const LiveSmartBillingPreview() : null,
+                                    smartBillingData: null,
                                     analyticsData: widget.enableLiveData ? const LiveAnalyticsPreview() : null,
                                     calendarData: widget.enableLiveData ? const LiveCalendarPreview() : null,
                                     budgetEditorData: widget.enableLiveData ? const LiveBudgetEditorPreview() : null,

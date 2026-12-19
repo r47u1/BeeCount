@@ -11,7 +11,6 @@ import '../../pages/settings/storage_management_page.dart';
 import '../../pages/settings/widget_management_page.dart';
 import '../../pages/maintenance/orphan_cleanup_page.dart';
 import '../../pages/transaction/transaction_detail_page.dart';
-import '../../pages/automation/auto_billing_settings_page.dart';
 import '../../pages/cloud/cloud_sync_page.dart';
 import '../../pages/cloud/beecount_cloud_sync_page.dart';
 import '../../pages/cloud/invite_page.dart';
@@ -198,11 +197,6 @@ class _PageMigrationGalleryState extends ConsumerState<PageMigrationGallery> {
                   id: 'cloud-backup',
                   title: '备份同步与差异选择',
                   open: () => const CloudSyncPage()
-                ),
-                (
-                  id: 'auto-billing',
-                  title: '自动记账与当前平台引导',
-                  open: () => const AutoBillingSettingsPage()
                 ),
                 if (category != null)
                   (

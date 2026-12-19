@@ -23,8 +23,6 @@ import 'pages/auth/app_lock_screen.dart';
 import 'providers/security_providers.dart';
 import 'services/system/reminder_monitor_service.dart';
 import 'providers/credit_card_reminder_providers.dart';
-import 'services/platform/screenshot_monitor_service.dart';
-import 'services/platform/image_share_handler_service.dart';
 import 'services/platform/app_link_service.dart';
 import 'services/system/logger_service.dart';
 import 'l10n/app_localizations.dart';
@@ -130,14 +128,6 @@ Future<void> runBeeCount({PremiumSkins? premiumSkins}) async {
     logger.warning('App', '小组件回调注册失败（可能在不支持的平台上运行）: $e');
   }
 
-  // 恢复截图自动识别设置（Android专属），传入container
-  await _restoreScreenshotMonitor(container);
-
-  // 初始化图片分享处理服务（Android专属）
-  if (Platform.isAndroid) {
-    _setupImageShareHandler(container);
-  }
-
   // 启动 URL 监听（用于快捷指令/AppLink 自动记账）
   _setupUrlListener(container);
 
@@ -221,32 +211,6 @@ Future<void> _restoreUserReminder() async {
 /// 问题场景：
 /// - 应用重启后，截图监听服务会丢失
 /// - 需要自动恢复用户之前的设置
-///
-/// 解决方案：
-/// - 在应用启动时检查用户是否开启了截图监听
-/// - 如果开启了，重新启动监听服务
-Future<void> _restoreScreenshotMonitor(ProviderContainer container) async {
-  if (!Platform.isAndroid) return;
-
-  try {
-    print('📸 检查并恢复截图自动识别...');
-    final screenshotMonitor = ScreenshotMonitorService(container);
-    final isEnabled = await screenshotMonitor.isEnabled();
-
-    if (isEnabled) {
-      print('✅ 发现用户已启用截图自动识别');
-      print('🔄 正在重新启动监听服务...');
-      await screenshotMonitor.enable();
-      print('✅ 截图监听服务已成功恢复');
-    } else {
-      print('ℹ️  用户未启用截图自动识别，跳过恢复');
-    }
-  } catch (e) {
-    print('❌ 恢复截图监听失败: $e');
-    // 不抛出异常，避免影响应用启动
-  }
-}
-
 /// 初始化应用模式
 ///
 /// 在应用启动时从 SharedPreferences 读取模式并设置到 appModeProvider
@@ -269,24 +233,6 @@ Future<void> _initializeAppMode(ProviderContainer container) async {
   } catch (e, stackTrace) {
     print('⚠️  应用模式初始化失败: $e');
     logger.error('Main', '应用模式初始化失败', e, stackTrace);
-  }
-}
-
-/// 设置图片分享处理（Android专属）
-///
-/// 初始化 ImageShareHandlerService 以接收从相册或其他应用分享的图片
-/// 分享的图片会自动触发记账流程
-void _setupImageShareHandler(ProviderContainer container) {
-  try {
-    logger.info('App', '🖼️  [Android] 初始化图片分享处理服务...');
-
-    // 初始化服务（会自动设置MethodChannel监听器）
-    ImageShareHandlerService(container);
-
-    logger.info('App', '✅ [Android] 图片分享处理服务已启动');
-  } catch (e) {
-    logger.error('App', '❌ [Android] 图片分享处理服务初始化失败', e);
-    // 不抛出异常，避免影响应用启动
   }
 }
 
