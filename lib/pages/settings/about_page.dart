@@ -67,7 +67,7 @@ class _AboutPageState extends State<AboutPage> {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'BeeCount',
+                        'Raju BeeCount',
                         style: theme.textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
