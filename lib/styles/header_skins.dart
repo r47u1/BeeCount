@@ -12,6 +12,8 @@ part 'header_skins/mountains_skin.dart';
 part 'header_skins/cyber_grid_skin.dart';
 part 'header_skins/quantum_pulse_skin.dart';
 part 'header_skins/solar_flare_skin.dart';
+part 'header_skins/emerald_aurora_skin.dart';
+part 'header_skins/jade_horizon_skin.dart';
 part 'header_skins/community_skins.dart';
 part 'header_skins/page_composition.dart';
 
@@ -203,6 +205,24 @@ final List<HeaderSkin> kHeaderSkins = [
       isAnimated: true,
       boundPrimary: _kStarlitHiveSpec.accentDay,
       badge: 'Co-Creator'),
+  HeaderSkin(
+      id: 'emerald_aurora',
+      group: HeaderSkinGroup.gradient,
+      nameOf: (_) => 'Emerald Aurora',
+      builder: (p, d) => _EmeraldAuroraSkin(d),
+      tabBarBuilder: (p, d) => _EmeraldAuroraTabDeco(d),
+      isAnimated: true,
+      boundPrimary: _kAuroraEmerald,
+      badge: 'NEW'),
+  HeaderSkin(
+      id: 'jade_horizon',
+      group: HeaderSkinGroup.gradient,
+      nameOf: (_) => 'Jade Horizon',
+      builder: (p, d) => _JadeHorizonSkin(d),
+      tabBarBuilder: (p, d) => _JadeHorizonTabDeco(d),
+      isAnimated: true,
+      boundPrimary: _kJadePrimary,
+      badge: 'NEW'),
   HeaderSkin(
       id: 'cyber_grid',
       group: HeaderSkinGroup.gradient,
